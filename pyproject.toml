@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "arabic-token-efficiency"
+version = "0.1.0"
+description = "Reproducible research on reducing the token cost of Arabic text in large language models"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Huthaifa Almustafa" }]
+keywords = ["arabic", "tokenization", "nlp", "dialects", "llm", "efficiency"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pyarrow>=16",
+    "pyyaml>=6",
+    "pydantic>=2.7",
+    "tokenizers>=0.20",
+    "transformers>=4.46",
+    "sentencepiece>=0.2",
+    "protobuf>=4",
+    "tiktoken>=0.8",
+    "matplotlib>=3.9",
+]
+
+[project.optional-dependencies]
+inference = ["torch>=2.7", "nvidia-ml-py>=12"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.urls]
+Repository = "https://github.com/huthaifa1/arabic-token-efficiency"
+
+[project.scripts]
+ate = "arabic_token_efficiency.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/arabic_token_efficiency"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: needs network access or downloaded assets"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/arabic_token_efficiency/reporting/build_report.py" = ["E501"]
+"src/arabic_token_efficiency/reporting/vocab_report.py" = ["E501"]
+"experiments/build_report.py" = ["E501"]
+"tests/*" = ["E501"]

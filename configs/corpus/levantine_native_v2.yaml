@@ -1,0 +1,47 @@
+name: levantine-native
+version: v2
+seed: 20261129
+near_duplicate_threshold: 0.8
+sources:
+- kind: reserved_lines
+  name: shami-syrian_native
+  path: fit/shami/syrian.txt
+  sha256: ff25c69acaf77879642d899f45b191c58b7968a27c2933e6167c9ce5ad1574ec
+  license: Apache-2.0
+  variety: syrian_native
+  script: Arab
+  register: user-written-web-text
+  reserve_percent: 10
+  max_samples_per_split: 1000
+- kind: reserved_lines
+  name: shami-lebanese_native
+  path: fit/shami/Lebanees.txt
+  sha256: ae1d349c39c217416fd38c50aebdc45125f76a3a5b4ec5e98a8cbbf93c1a3751
+  license: Apache-2.0
+  variety: lebanese_native
+  script: Arab
+  register: user-written-web-text
+  reserve_percent: 10
+  max_samples_per_split: 1000
+- kind: reserved_lines
+  name: shami-palestinian_native
+  path: fit/shami/Palestinian.txt
+  sha256: c9721dd658286e53a9765fd700168d9d2cd98d2f7be781a493969a449b1c37e9
+  license: Apache-2.0
+  variety: palestinian_native
+  script: Arab
+  register: user-written-web-text
+  reserve_percent: 10
+  max_samples_per_split: 1000
+- kind: reserved_lines
+  name: shami-jordanian_native
+  path: fit/shami/jordinian.txt
+  sha256: a3949b16152538abdf7715ff9468ce0fde485613c3a4c349051f7ef5b9122d47
+  license: Apache-2.0
+  variety: jordanian_native
+  script: Arab
+  register: user-written-web-text
+  reserve_percent: 10
+  max_samples_per_split: 1000
+containment_threshold: 0.6
+containment_min_chars: 60

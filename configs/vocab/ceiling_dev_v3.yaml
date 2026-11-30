@@ -1,0 +1,131 @@
+experiment: vocab-ceiling-dev-v3
+kind: exploratory
+hypothesis: A budget of at most 8,192 new tokens, fitted on native Arabic text and added to an existing LLM tokenizer,
+  reduces Arabic token counts on unseen parallel dev text by at least 15% (the gate in experiments/vocabulary_adaptation),
+  and vocabulary fitted on one variety transfers to the others. Falsified for a base tokenizer if the reduction
+  at 8,192 tokens on MSA dev text is below 15%; the transfer claim is falsified if MSA-fitted vocabulary yields
+  under half the reduction on a dialect that dialect-fitted vocabulary yields. v2 adds natively written conversational
+  Levantine dev text reserved from the Shami corpus (excluded from fitting), a Syrian-only fit, and budgets of 16,384
+  and 32,768 for context.
+baseline: Token count of the same text under the unmodified base tokenizer (paired per sample).
+seed: 20261129
+fit_manifest: data/manifests/fit-native-v2.json
+eval_manifests:
+- data/manifests/flores-core-v2.json
+- data/manifests/dialect-ext-v2.json
+- data/manifests/levantine-native-v2.json
+split: dev
+bases:
+- name: qwen2.5
+  family: Qwen
+  backend: hf_tokenizers
+  source: Qwen/Qwen2.5-0.5B-Instruct
+  revision: 7ae557604adf67be50417f59c2c2f167def9a775
+  license: Apache-2.0
+- name: llama-3.2
+  family: Llama
+  backend: hf_tokenizers
+  source: NousResearch/Llama-3.2-1B
+  revision: a9745ffc3556f145a830ac0c203509ba860582a3
+  license: Llama 3.2 Community License
+  notes: tokenizer.json has the same git blob id as gated meta-llama/Llama-3.2-1B
+- name: gemma-3
+  family: Gemma
+  backend: hf_tokenizers
+  source: unsloth/gemma-3-270m
+  revision: edcf1fe394ee1168e7c5538afd104cfb1f7947e6
+  license: Gemma Terms of Use
+  notes: ungated mirror; equivalence to the gated original not verifiable without a token
+budgets:
+- 256
+- 512
+- 1024
+- 2048
+- 4096
+- 8192
+- 16384
+- 32768
+route_budgets:
+- 256
+- 512
+- 1024
+- 2048
+- 4096
+- 8192
+- 16384
+- 32768
+fits:
+- name: msa
+  parts:
+    msa: 4000000
+- name: levantine
+  parts:
+    levantine: 4000000
+- name: egyptian
+  parts:
+    egyptian: 4000000
+- name: moroccan
+  parts:
+    moroccan: 4000000
+- name: eng
+  parts:
+    eng: 4000000
+- name: mix_ar
+  parts:
+    msa: 1000000
+    levantine: 1000000
+    egyptian: 1000000
+    moroccan: 1000000
+- name: mix_ar_en
+  parts:
+    msa: 500000
+    levantine: 500000
+    egyptian: 500000
+    moroccan: 500000
+    eng: 2000000
+- name: msa_large
+  parts:
+    msa: 40000000
+- name: syrian
+  parts:
+    syrian: 4000000
+conditions:
+- method: merge_ext
+  fit: msa
+- method: merge_ext
+  fit: levantine
+- method: merge_ext
+  fit: egyptian
+- method: merge_ext
+  fit: moroccan
+- method: merge_ext
+  fit: syrian
+- method: merge_ext
+  fit: eng
+- method: merge_ext
+  fit: mix_ar
+- method: merge_ext
+  fit: mix_ar_en
+- method: merge_ext
+  fit: msa_large
+- method: morph_ext
+  fit: mix_ar
+- method: morph_ext
+  fit: msa
+- method: word_ext
+  fit: mix_ar
+- method: word_ext
+  fit: msa
+- method: route_bpe
+  fit: mix_ar
+- method: route_bpe
+  fit: msa
+- method: route_bpe
+  fit: msa_large
+min_word_count: 2
+workers: 8
+bootstrap:
+  n_resamples: 1000
+  confidence: 0.95
+output_dir: reports/vocabulary_adaptation/ceiling_dev_v3
+artifact_dir: data/processed/vocab/ceiling_dev_v3

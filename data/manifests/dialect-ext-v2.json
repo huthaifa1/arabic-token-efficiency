@@ -1,0 +1,292 @@
+{
+  "name": "dialect-ext",
+  "version": "v2",
+  "created_utc": "2026-11-30T10:34:17Z",
+  "config_hash": "47981ab649820dd0",
+  "config": {
+    "name": "dialect-ext",
+    "version": "v2",
+    "seed": 20261129,
+    "sources": [
+      {
+        "kind": "parallel_hub",
+        "name": "da-mmlu",
+        "repo_id": "MBZUAI/Dialectal-Arabic-MMLU",
+        "revision": "d7ca5ac8dc2bed489ac00bbfaa3656c3a0bd8c85",
+        "filename": "data/test-00000-of-00001.parquet",
+        "sha256": "e4d548f482f202cd50c1ac0daa5a0a7202fe1fa4c28ccf846cc8d71c552227e2",
+        "license": "CC-BY-4.0",
+        "text_column": "question",
+        "variety_column": "dialect",
+        "cluster_column": "domain",
+        "varieties": {
+          "ENG": "eng",
+          "MSA": "msa",
+          "SYR": "levantine_syrian",
+          "EGY": "egyptian",
+          "UAE": "gulf_emirati",
+          "KSA": "saudi",
+          "MAG": "moroccan"
+        },
+        "group_columns": [
+          "domain",
+          "qid"
+        ],
+        "register": "translated-exam-question",
+        "max_groups": 2000,
+        "heldout_fraction": 0.5
+      },
+      {
+        "kind": "conllu",
+        "name": "ud-arabizi-narabizi",
+        "license": "CC-BY-SA-4.0",
+        "variety": "arabizi_algerian",
+        "script": "Latn",
+        "register": "web-forum-comments",
+        "files": {
+          "dev": {
+            "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Maghrebi_Arabic_French-Arabizi/5735bd2d65e587570cdd64e8bfa7d8373e35d0e6/qaf_arabizi-ud-train.conllu",
+            "sha256": "465587d76fcbc3370d721aa98e6840505fe4b54ce925f259d6373529c42778ca"
+          },
+          "heldout": {
+            "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Maghrebi_Arabic_French-Arabizi/5735bd2d65e587570cdd64e8bfa7d8373e35d0e6/qaf_arabizi-ud-test.conllu",
+            "sha256": "87e10a957d770e1bc30dc021bcda49fbe4e2a2d245463f595c147e7164923432"
+          }
+        },
+        "min_chars": 10,
+        "drop_if_matches": "@|https?://|www\\."
+      }
+    ],
+    "near_duplicate_threshold": 0.8,
+    "containment_threshold": 0.6,
+    "containment_min_chars": 60,
+    "output_dir": "data/processed",
+    "manifest_dir": "data/manifests"
+  },
+  "code": {
+    "commit": "12d9a863b7032cf6fca2bb2086163a8cee0c0fa2",
+    "dirty": true,
+    "dirty_scope": [
+      "src",
+      "configs",
+      "data/manifests",
+      "data/sample",
+      "pyproject.toml"
+    ]
+  },
+  "corpus_file": "data/processed/dialect-ext-v2.parquet",
+  "corpus_sha256": "1399f2904f6fea9d2656745f852fdcbbc00dd432c24303662d80b56880b9ab16",
+  "n_samples": 14540,
+  "counts": [
+    {
+      "split": "dev",
+      "variety": "arabizi_algerian",
+      "source": "ud-arabizi-narabizi",
+      "n": 998
+    },
+    {
+      "split": "dev",
+      "variety": "egyptian",
+      "source": "MBZUAI/Dialectal-Arabic-MMLU@d7ca5ac8",
+      "n": 914
+    },
+    {
+      "split": "dev",
+      "variety": "eng",
+      "source": "MBZUAI/Dialectal-Arabic-MMLU@d7ca5ac8",
+      "n": 914
+    },
+    {
+      "split": "dev",
+      "variety": "gulf_emirati",
+      "source": "MBZUAI/Dialectal-Arabic-MMLU@d7ca5ac8",
+      "n": 914
+    },
+    {
+      "split": "dev",
+      "variety": "levantine_syrian",
+      "source": "MBZUAI/Dialectal-Arabic-MMLU@d7ca5ac8",
+      "n": 914
+    },
+    {
+      "split": "dev",
+      "variety": "moroccan",
+      "source": "MBZUAI/Dialectal-Arabic-MMLU@d7ca5ac8",
+      "n": 914
+    },
+    {
+      "split": "dev",
+      "variety": "msa",
+      "source": "MBZUAI/Dialectal-Arabic-MMLU@d7ca5ac8",
+      "n": 914
+    },
+    {
+      "split": "dev",
+      "variety": "saudi",
+      "source": "MBZUAI/Dialectal-Arabic-MMLU@d7ca5ac8",
+      "n": 914
+    },
+    {
+      "split": "heldout",
+      "variety": "arabizi_algerian",
+      "source": "ud-arabizi-narabizi",
+      "n": 144
+    },
+    {
+      "split": "heldout",
+      "variety": "egyptian",
+      "source": "MBZUAI/Dialectal-Arabic-MMLU@d7ca5ac8",
+      "n": 1000
+    },
+    {
+      "split": "heldout",
+      "variety": "eng",
+      "source": "MBZUAI/Dialectal-Arabic-MMLU@d7ca5ac8",
+      "n": 1000
+    },
+    {
+      "split": "heldout",
+      "variety": "gulf_emirati",
+      "source": "MBZUAI/Dialectal-Arabic-MMLU@d7ca5ac8",
+      "n": 1000
+    },
+    {
+      "split": "heldout",
+      "variety": "levantine_syrian",
+      "source": "MBZUAI/Dialectal-Arabic-MMLU@d7ca5ac8",
+      "n": 1000
+    },
+    {
+      "split": "heldout",
+      "variety": "moroccan",
+      "source": "MBZUAI/Dialectal-Arabic-MMLU@d7ca5ac8",
+      "n": 1000
+    },
+    {
+      "split": "heldout",
+      "variety": "msa",
+      "source": "MBZUAI/Dialectal-Arabic-MMLU@d7ca5ac8",
+      "n": 1000
+    },
+    {
+      "split": "heldout",
+      "variety": "saudi",
+      "source": "MBZUAI/Dialectal-Arabic-MMLU@d7ca5ac8",
+      "n": 1000
+    }
+  ],
+  "licenses": [
+    "CC-BY-4.0",
+    "CC-BY-SA-4.0"
+  ],
+  "leakage_report": {
+    "threshold": 0.8,
+    "containment_threshold": 0.6,
+    "dev_samples_sharing_documents_with_heldout": 0,
+    "dev_samples_near_duplicate_of_heldout": 434,
+    "parallel_groups_removed_from_dev": 86,
+    "dev_samples_removed": 603,
+    "examples": [
+      {
+        "dev": "ud-arabizi-narabizi:dev:M2S4",
+        "heldout": "ud-arabizi-narabizi:heldout:M2S43",
+        "jaccard": 1.0
+      },
+      {
+        "dev": "da-mmlu:high_school_us_history/0:egyptian",
+        "heldout": "da-mmlu:high_school_us_history/59:egyptian",
+        "jaccard": 0.8
+      },
+      {
+        "dev": "da-mmlu:high_school_us_history/3:egyptian",
+        "heldout": "da-mmlu:high_school_us_history/16:egyptian",
+        "jaccard": 0.878
+      },
+      {
+        "dev": "da-mmlu:high_school_us_history/19:egyptian",
+        "heldout": "da-mmlu:high_school_us_history/17:egyptian",
+        "jaccard": 0.862
+      },
+      {
+        "dev": "da-mmlu:high_school_us_history/28:egyptian",
+        "heldout": "da-mmlu:high_school_us_history/2:egyptian",
+        "jaccard": 0.8
+      },
+      {
+        "dev": "da-mmlu:high_school_us_history/28:egyptian",
+        "heldout": "da-mmlu:high_school_us_history/52:egyptian",
+        "jaccard": 0.793
+      },
+      {
+        "dev": "da-mmlu:high_school_us_history/34:egyptian",
+        "heldout": "da-mmlu:high_school_us_history/98:egyptian",
+        "jaccard": 0.897
+      },
+      {
+        "dev": "da-mmlu:high_school_us_history/36:egyptian",
+        "heldout": "da-mmlu:high_school_us_history/83:egyptian",
+        "jaccard": 0.733
+      },
+      {
+        "dev": "da-mmlu:high_school_us_history/38:egyptian",
+        "heldout": "da-mmlu:high_school_us_history/93:egyptian",
+        "jaccard": 0.889
+      },
+      {
+        "dev": "da-mmlu:high_school_us_history/42:egyptian",
+        "heldout": "da-mmlu:high_school_us_history/2:egyptian",
+        "jaccard": 0.819
+      },
+      {
+        "dev": "da-mmlu:high_school_us_history/42:egyptian",
+        "heldout": "da-mmlu:high_school_us_history/52:egyptian",
+        "jaccard": 0.828
+      },
+      {
+        "dev": "da-mmlu:high_school_us_history/48:egyptian",
+        "heldout": "da-mmlu:high_school_us_history/95:egyptian",
+        "jaccard": 0.701
+      },
+      {
+        "dev": "da-mmlu:high_school_us_history/63:egyptian",
+        "heldout": "da-mmlu:high_school_us_history/98:egyptian",
+        "jaccard": 0.92
+      },
+      {
+        "dev": "da-mmlu:high_school_us_history/72:egyptian",
+        "heldout": "da-mmlu:high_school_us_history/39:egyptian",
+        "jaccard": 0.913
+      },
+      {
+        "dev": "da-mmlu:high_school_us_history/80:egyptian",
+        "heldout": "da-mmlu:high_school_us_history/93:egyptian",
+        "jaccard": 0.91
+      },
+      {
+        "dev": "da-mmlu:high_school_us_history/88:egyptian",
+        "heldout": "da-mmlu:high_school_us_history/54:egyptian",
+        "jaccard": 0.768
+      },
+      {
+        "dev": "da-mmlu:high_school_us_history/88:egyptian",
+        "heldout": "da-mmlu:high_school_us_history/92:egyptian",
+        "jaccard": 0.769
+      },
+      {
+        "dev": "da-mmlu:high_school_world_history/1:egyptian",
+        "heldout": "da-mmlu:high_school_world_history/98:egyptian",
+        "jaccard": 0.876
+      },
+      {
+        "dev": "da-mmlu:high_school_world_history/11:egyptian",
+        "heldout": "da-mmlu:high_school_world_history/19:egyptian",
+        "jaccard": 0.908
+      },
+      {
+        "dev": "da-mmlu:high_school_world_history/13:egyptian",
+        "heldout": "da-mmlu:high_school_world_history/87:egyptian",
+        "jaccard": 0.865
+      }
+    ]
+  }
+}

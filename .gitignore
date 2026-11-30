@@ -1,0 +1,35 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# data: only manifests and the tiny authored sample are tracked
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# model weights and caches
+*.safetensors
+*.bin
+*.gguf
+*.pt
+*.ckpt
+hf_cache/
+
+# credentials
+.env
+*.key
+*token*.txt
+
+# large generated outputs (curated reports/ are tracked)
+reports/**/per_sample*.parquet
+reports/**/per_sample*.csv
+runs/
+reports/demo/
+data/manifests/seed-v1.json
+.mypy_cache/

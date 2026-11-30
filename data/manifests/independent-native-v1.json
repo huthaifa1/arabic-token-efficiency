@@ -1,0 +1,218 @@
+{
+  "name": "independent-native",
+  "version": "v1",
+  "created_utc": "2026-11-30T11:19:46Z",
+  "config_hash": "a3bf8c09ada5a831",
+  "config": {
+    "name": "independent-native",
+    "version": "v1",
+    "seed": 20261129,
+    "sources": [
+      {
+        "kind": "hub_file",
+        "name": "arzen-multigenre",
+        "repo_id": "HeshamHaroon/ArzEn-MultiGenre",
+        "revision": "fe839175aec5e99d301c4528441cc9dfb84af367",
+        "filename": "dataset.csv",
+        "sha256": "17871479cc19428d417438695339475d968921bda67a4ba5c674824a706edf09",
+        "license": "CC-BY-4.0",
+        "text_column": "EGY",
+        "variety": "egyptian_arzen",
+        "script": "Arab",
+        "register": "subtitles-novels-lyrics",
+        "label_column": null,
+        "label_values": null,
+        "join_tokens": false,
+        "drop_tokens_matching": null,
+        "max_samples": 2000,
+        "min_chars": 20,
+        "heldout_fraction": 0.5
+      },
+      {
+        "kind": "hub_file",
+        "name": "qcri-pos-egy",
+        "repo_id": "QCRI/arabic_pos_dialect",
+        "revision": "897e2cecae33a242f5003922d3f1564f0c55c3dd",
+        "filename": "egy/train-00000-of-00001.parquet",
+        "sha256": "5220c9c07c00bd4f467a8e56cd89a9fe8f89547a03d5466c05c9e74bb57a72c0",
+        "license": "Apache-2.0",
+        "text_column": "words",
+        "variety": "egyptian_tweets",
+        "script": "Arab",
+        "register": "tweets",
+        "label_column": null,
+        "label_values": null,
+        "join_tokens": true,
+        "drop_tokens_matching": "^@|^https?://|^www\\.",
+        "max_samples": 350,
+        "min_chars": 20,
+        "heldout_fraction": 0.5
+      },
+      {
+        "kind": "hub_file",
+        "name": "qcri-pos-lev",
+        "repo_id": "QCRI/arabic_pos_dialect",
+        "revision": "897e2cecae33a242f5003922d3f1564f0c55c3dd",
+        "filename": "lev/train-00000-of-00001.parquet",
+        "sha256": "edca032e30325a5f264ec6afe63a257d3f501f826d9d455cbdee9c45272df90e",
+        "license": "Apache-2.0",
+        "text_column": "words",
+        "variety": "levantine_tweets",
+        "script": "Arab",
+        "register": "tweets",
+        "label_column": null,
+        "label_values": null,
+        "join_tokens": true,
+        "drop_tokens_matching": "^@|^https?://|^www\\.",
+        "max_samples": 350,
+        "min_chars": 20,
+        "heldout_fraction": 0.5
+      },
+      {
+        "kind": "hub_file",
+        "name": "qcri-pos-glf",
+        "repo_id": "QCRI/arabic_pos_dialect",
+        "revision": "897e2cecae33a242f5003922d3f1564f0c55c3dd",
+        "filename": "glf/train-00000-of-00001.parquet",
+        "sha256": "378d56f8b95b50732371472a40b7c604392c3b0e88f3b743ae77df1fddcd76e3",
+        "license": "Apache-2.0",
+        "text_column": "words",
+        "variety": "gulf_tweets",
+        "script": "Arab",
+        "register": "tweets",
+        "label_column": null,
+        "label_values": null,
+        "join_tokens": true,
+        "drop_tokens_matching": "^@|^https?://|^www\\.",
+        "max_samples": 350,
+        "min_chars": 20,
+        "heldout_fraction": 0.5
+      },
+      {
+        "kind": "hub_file",
+        "name": "qcri-pos-mgr",
+        "repo_id": "QCRI/arabic_pos_dialect",
+        "revision": "897e2cecae33a242f5003922d3f1564f0c55c3dd",
+        "filename": "mgr/train-00000-of-00001.parquet",
+        "sha256": "21ebd490292dd3a632c7df756255d04b04135cb842c09d9a4021d84ca6622ba2",
+        "license": "Apache-2.0",
+        "text_column": "words",
+        "variety": "maghrebi_tweets",
+        "script": "Arab",
+        "register": "tweets",
+        "label_column": null,
+        "label_values": null,
+        "join_tokens": true,
+        "drop_tokens_matching": "^@|^https?://|^www\\.",
+        "max_samples": 350,
+        "min_chars": 20,
+        "heldout_fraction": 0.5
+      }
+    ],
+    "near_duplicate_threshold": 0.8,
+    "containment_threshold": 0.6,
+    "containment_min_chars": 60,
+    "output_dir": "data/processed",
+    "manifest_dir": "data/manifests"
+  },
+  "code": {
+    "commit": "385301ab19f9ef29d0bfdaea9caede2c67790bf1",
+    "dirty": false,
+    "dirty_scope": [
+      "src",
+      "configs",
+      "data/manifests",
+      "data/sample",
+      "pyproject.toml"
+    ]
+  },
+  "corpus_file": "data/processed/independent-native-v1.parquet",
+  "corpus_sha256": "d1e6ea0c9fca4688c22dc052dd06c926a80e6eef3d9e7209fcc288d0ba5a59ac",
+  "n_samples": 3398,
+  "counts": [
+    {
+      "split": "dev",
+      "variety": "egyptian_arzen",
+      "source": "HeshamHaroon/ArzEn-MultiGenre@fe839175/dataset.csv",
+      "n": 998
+    },
+    {
+      "split": "dev",
+      "variety": "egyptian_tweets",
+      "source": "QCRI/arabic_pos_dialect@897e2cec/egy/train-00000-of-00001.parquet",
+      "n": 175
+    },
+    {
+      "split": "dev",
+      "variety": "gulf_tweets",
+      "source": "QCRI/arabic_pos_dialect@897e2cec/glf/train-00000-of-00001.parquet",
+      "n": 175
+    },
+    {
+      "split": "dev",
+      "variety": "levantine_tweets",
+      "source": "QCRI/arabic_pos_dialect@897e2cec/lev/train-00000-of-00001.parquet",
+      "n": 175
+    },
+    {
+      "split": "dev",
+      "variety": "maghrebi_tweets",
+      "source": "QCRI/arabic_pos_dialect@897e2cec/mgr/train-00000-of-00001.parquet",
+      "n": 175
+    },
+    {
+      "split": "heldout",
+      "variety": "egyptian_arzen",
+      "source": "HeshamHaroon/ArzEn-MultiGenre@fe839175/dataset.csv",
+      "n": 1000
+    },
+    {
+      "split": "heldout",
+      "variety": "egyptian_tweets",
+      "source": "QCRI/arabic_pos_dialect@897e2cec/egy/train-00000-of-00001.parquet",
+      "n": 175
+    },
+    {
+      "split": "heldout",
+      "variety": "gulf_tweets",
+      "source": "QCRI/arabic_pos_dialect@897e2cec/glf/train-00000-of-00001.parquet",
+      "n": 175
+    },
+    {
+      "split": "heldout",
+      "variety": "levantine_tweets",
+      "source": "QCRI/arabic_pos_dialect@897e2cec/lev/train-00000-of-00001.parquet",
+      "n": 175
+    },
+    {
+      "split": "heldout",
+      "variety": "maghrebi_tweets",
+      "source": "QCRI/arabic_pos_dialect@897e2cec/mgr/train-00000-of-00001.parquet",
+      "n": 175
+    }
+  ],
+  "licenses": [
+    "Apache-2.0",
+    "CC-BY-4.0"
+  ],
+  "leakage_report": {
+    "threshold": 0.8,
+    "containment_threshold": 0.6,
+    "dev_samples_sharing_documents_with_heldout": 0,
+    "dev_samples_near_duplicate_of_heldout": 2,
+    "parallel_groups_removed_from_dev": 0,
+    "dev_samples_removed": 2,
+    "examples": [
+      {
+        "dev": "arzen-multigenre:22909",
+        "heldout": "arzen-multigenre:17030",
+        "jaccard": 0.854
+      },
+      {
+        "dev": "arzen-multigenre:15517",
+        "heldout": "arzen-multigenre:5121",
+        "jaccard": 0.833
+      }
+    ]
+  }
+}

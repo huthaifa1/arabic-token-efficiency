@@ -1,0 +1,53 @@
+# Normalization demo on the bundled synthetic sample (see configs/demo/tokenizers.yaml for caveats).
+experiment: demo-normalization
+kind: exploratory
+hypothesis: 'Harness demonstration only: the conservative profile and three single transforms run end
+  to end on the bundled synthetic sample, which contains constructed tatweel, diacritic and elongation
+  examples.'
+baseline: Token count of the unmodified text under the same tokenizer.
+seed: 20261129
+corpus_manifest: data/manifests/seed-v1.json
+split: dev
+reference_variety: eng
+bootstrap:
+  n_resamples: 500
+  confidence: 0.95
+output_dir: reports/demo/normalization
+tokenizers:
+- name: qwen2.5
+  family: Qwen
+  backend: hf_tokenizers
+  source: Qwen/Qwen2.5-0.5B-Instruct
+  revision: 7ae557604adf67be50417f59c2c2f167def9a775
+  license: Apache-2.0
+- name: xlm-roberta
+  family: XLM-R
+  backend: hf_tokenizers
+  source: FacebookAI/xlm-roberta-base
+  revision: e73636d4f797dec63c3081bb6ed5c7b0bb3f2089
+  license: MIT
+- name: utf8-bytes
+  family: builtin
+  backend: builtin
+  source: utf8-bytes
+  license: n/a
+normalization_profiles:
+- name: conservative
+  transforms:
+  - nfc
+  - presentation_forms
+  - strip_tatweel
+  - strip_invisible
+  - whitespace
+- name: strip_tatweel
+  transforms:
+  - strip_tatweel
+- name: strip_harakat
+  transforms:
+  - strip_harakat
+- name: collapse_elongation
+  transforms:
+  - collapse_elongation
+- name: taa_marbuta
+  transforms:
+  - taa_marbuta

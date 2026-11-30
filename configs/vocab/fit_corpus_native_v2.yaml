@@ -1,0 +1,88 @@
+# The original build filtered against the v1 evaluation corpora, whose texts are a superset of v2
+# (same held-out samples, slightly more dev samples). No fitting line matched either version.
+name: native
+version: v2
+seed: 20261129
+evaluation_manifests:
+- data/manifests/flores-core-v2.json
+- data/manifests/dialect-ext-v2.json
+- data/manifests/levantine-native-v2.json
+sources:
+- variety: msa
+  kind: wikipedia_parquet
+  license: CC-BY-SA-3.0 / GFDL
+  provenance: Arabic Wikipedia dump 2023-11-01, shard 0, articles of at least 1,500 characters
+  authored: native
+  files:
+  - path: wikipedia/20231101.ar/train-00000-of-00007.parquet
+    sha256: 6de412f7c2c02369f90190172c92f251ca72536146784468ffad1eddeaac8035
+    url: https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.ar/train-00000-of-00007.parquet
+  target_chars: 40000000
+  min_doc_chars: 1500
+- variety: egyptian
+  kind: wikipedia_parquet
+  license: CC-BY-SA-3.0 / GFDL
+  provenance: Egyptian Arabic Wikipedia dump 2023-11-01, shard 0, articles of at least 1,500 characters (0.8% of
+    articles; the rest are mostly template-generated stubs)
+  authored: native-with-bot-content
+  files:
+  - path: wikipedia/20231101.arz/train-00000-of-00003.parquet
+    sha256: e73a895d021731f7c72b891a78602106f4801dec6e24fc30432bce7700656494
+    url: https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.arz/train-00000-of-00003.parquet
+  target_chars: 4000000
+  min_doc_chars: 1500
+- variety: moroccan
+  kind: wikipedia_parquet
+  license: CC-BY-SA-3.0 / GFDL
+  provenance: Moroccan Arabic Wikipedia dump 2023-11-01, articles of at least 500 characters
+  authored: native-with-bot-content
+  files:
+  - path: wikipedia/20231101.ary/train-00000-of-00001.parquet
+    sha256: cb1f0c4c60007e55f4f8d0362fc3af8630f9bd926809e4421ffa48b1dedc1732
+    url: https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.ary/train-00000-of-00001.parquet
+  target_chars: 4000000
+  min_doc_chars: 500
+- variety: levantine
+  kind: text_lines
+  license: Apache-2.0
+  provenance: Shami corpus (GU-CLASP), Syrian, Lebanese, Palestinian and Jordanian files; user-written web text
+  authored: native
+  files:
+  - path: shami/syrian.txt
+    sha256: ff25c69acaf77879642d899f45b191c58b7968a27c2933e6167c9ce5ad1574ec
+    url: https://raw.githubusercontent.com/GU-CLASP/shami-corpus/897e088f3352bcf964d98ebc650a5a192fe2d1a5/Data/syrian.txt
+  - path: shami/Lebanees.txt
+    sha256: ae1d349c39c217416fd38c50aebdc45125f76a3a5b4ec5e98a8cbbf93c1a3751
+    url: https://raw.githubusercontent.com/GU-CLASP/shami-corpus/897e088f3352bcf964d98ebc650a5a192fe2d1a5/Data/Lebanees.txt
+  - path: shami/Palestinian.txt
+    sha256: c9721dd658286e53a9765fd700168d9d2cd98d2f7be781a493969a449b1c37e9
+    url: https://raw.githubusercontent.com/GU-CLASP/shami-corpus/897e088f3352bcf964d98ebc650a5a192fe2d1a5/Data/Palestinian.txt
+  - path: shami/jordinian.txt
+    sha256: a3949b16152538abdf7715ff9468ce0fde485613c3a4c349051f7ef5b9122d47
+    url: https://raw.githubusercontent.com/GU-CLASP/shami-corpus/897e088f3352bcf964d98ebc650a5a192fe2d1a5/Data/jordinian.txt
+  target_chars: 4000000
+  max_doc_chars: 100000
+  reserve_eval_percent: 10
+- variety: syrian
+  kind: text_lines
+  license: Apache-2.0
+  provenance: Shami corpus (GU-CLASP), Syrian file only
+  authored: native
+  files:
+  - path: shami/syrian.txt
+    sha256: ff25c69acaf77879642d899f45b191c58b7968a27c2933e6167c9ce5ad1574ec
+    url: https://raw.githubusercontent.com/GU-CLASP/shami-corpus/897e088f3352bcf964d98ebc650a5a192fe2d1a5/Data/syrian.txt
+  target_chars: 4000000
+  max_doc_chars: 100000
+  reserve_eval_percent: 10
+- variety: eng
+  kind: wikipedia_parquet
+  license: CC-BY-SA-3.0 / GFDL
+  provenance: English Wikipedia dump 2023-11-01, shard 0, articles of at least 1,500 characters
+  authored: native
+  files:
+  - path: wikipedia/20231101.en/train-00000-of-00041.parquet
+    sha256: 382e7f6f09e488b24793a7f7cfc659879d5a22da2cf2efec6491665f0c019677
+    url: https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00000-of-00041.parquet
+  target_chars: 4000000
+  min_doc_chars: 1500

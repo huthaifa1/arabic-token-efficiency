@@ -1,0 +1,49 @@
+name: wiki-native
+version: v1
+seed: 20261129
+near_duplicate_threshold: 0.8
+containment_threshold: 0.6
+containment_min_chars: 60
+sources:
+- kind: reserved_lines
+  name: wikipedia-ar
+  path: fit/wikipedia/20231101.ar/train-00000-of-00007.parquet
+  sha256: 6de412f7c2c02369f90190172c92f251ca72536146784468ffad1eddeaac8035
+  license: CC-BY-SA-3.0 / GFDL
+  variety: msa_native
+  script: Arab
+  register: encyclopedic
+  reserve_percent: 10
+  format: wikipedia_parquet
+  min_doc_chars: 1500
+  min_chars: 60
+  max_chars: 600
+  max_samples_per_split: 1000
+- kind: reserved_lines
+  name: wikipedia-arz
+  path: fit/wikipedia/20231101.arz/train-00000-of-00003.parquet
+  sha256: e73a895d021731f7c72b891a78602106f4801dec6e24fc30432bce7700656494
+  license: CC-BY-SA-3.0 / GFDL
+  variety: egyptian_native
+  script: Arab
+  register: encyclopedic
+  reserve_percent: 10
+  format: wikipedia_parquet
+  min_doc_chars: 1500
+  min_chars: 60
+  max_chars: 600
+  max_samples_per_split: 1000
+- kind: reserved_lines
+  name: wikipedia-ary
+  path: fit/wikipedia/20231101.ary/train-00000-of-00001.parquet
+  sha256: cb1f0c4c60007e55f4f8d0362fc3af8630f9bd926809e4421ffa48b1dedc1732
+  license: CC-BY-SA-3.0 / GFDL
+  variety: moroccan_native
+  script: Arab
+  register: encyclopedic
+  reserve_percent: 10
+  format: wikipedia_parquet
+  min_doc_chars: 500
+  min_chars: 60
+  max_chars: 600
+  max_samples_per_split: 1000

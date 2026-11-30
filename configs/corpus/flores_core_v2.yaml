@@ -1,0 +1,22 @@
+name: flores-core
+version: v2
+seed: 20261129
+near_duplicate_threshold: 0.8
+sources:
+- kind: flores200
+  url: https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz
+  sha256: b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6
+  varieties:
+    eng_Latn: eng
+    arb_Arab: msa
+    apc_Arab: levantine_north
+    ajp_Arab: levantine_south
+    arz_Arab: egyptian
+    ars_Arab: najdi
+    acm_Arab: mesopotamian
+    acq_Arab: taizzi_adeni
+    aeb_Arab: tunisian
+    ary_Arab: moroccan
+    arb_Latn: msa_romanized
+containment_threshold: 0.6
+containment_min_chars: 60

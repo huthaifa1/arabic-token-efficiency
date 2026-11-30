@@ -1,0 +1,33 @@
+# Fully offline demo: three reference segmenters on the bundled synthetic sample.
+# Nothing is downloaded. These are baselines for the harness, not LLM tokenizers.
+experiment: demo-tokenizers-offline
+kind: exploratory
+hypothesis: >
+  Harness demonstration only. On the bundled synthetic sample, Arabic-script text uses more
+  UTF-8 bytes per character than English; no claim about any LLM tokenizer is made.
+baseline: The parallel English sentence under the same segmenter.
+seed: 20261129
+corpus_manifest: data/manifests/seed-v1.json
+split: dev
+reference_variety: eng
+latency_repeats: 3
+bootstrap:
+  n_resamples: 500
+  confidence: 0.95
+output_dir: reports/demo/tokenizers_offline
+tokenizers:
+  - name: utf8-bytes
+    family: builtin
+    backend: builtin
+    source: utf8-bytes
+    license: n/a
+  - name: characters
+    family: builtin
+    backend: builtin
+    source: characters
+    license: n/a
+  - name: whitespace
+    family: builtin
+    backend: builtin
+    source: whitespace
+    license: n/a

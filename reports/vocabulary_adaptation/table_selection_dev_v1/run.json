@@ -1,0 +1,25 @@
+{
+  "experiment": "vocab-table-selection-dev-v1",
+  "kind": "exploratory",
+  "hypothesis": "With the same total number of new rows, choosing per text among four variety-specific tables by shortest encoding reduces tokens more than one pooled table on every natively written dev set. Falsified if the pooled table at the same total is at least as good on two or more of the four varieties.",
+  "baseline": "Pooled continued-BPE table with the same total number of rows (4 x rows per table).",
+  "created_utc": "2026-11-30T10:43:26Z",
+  "code": {
+    "commit": "c757e2b6c1b0d5458a169495cc5e05804440d6eb",
+    "dirty": false,
+    "dirty_scope": [
+      "src",
+      "configs",
+      "data/manifests",
+      "data/sample",
+      "pyproject.toml"
+    ]
+  },
+  "seed": 20261129,
+  "source_config": "configs/vocab/parity_dev_v1.yaml",
+  "n_samples": 3544,
+  "artifacts": [
+    "summary.csv",
+    "run.json"
+  ]
+}

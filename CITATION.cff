@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Arabic Token Efficiency: measuring and reducing the token cost of Arabic varieties in language models"
+type: software
+authors:
+  - family-names: Almustafa
+    given-names: Huthaifa
+version: 0.1.0
+date-released: 2026-11-30
+license: Apache-2.0
+repository-code: "https://github.com/huthaifa1/arabic-token-efficiency"
+abstract: >-
+  Code, experiment configurations, data manifests and exploratory results for an independent
+  research project on the token and inference cost of Modern Standard Arabic, Arabic
+  dialects, Arabizi and Arabic-English code-switching in language models. Results are
+  exploratory and have not been peer reviewed.
+keywords:
+  - Arabic
+  - tokenization
+  - dialects
+  - language models
+  - efficiency

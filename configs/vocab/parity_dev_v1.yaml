@@ -1,0 +1,98 @@
+experiment: vocab-parity-dev-v1
+kind: exploratory
+hypothesis: 'Choosing continued-BPE merges for the currently worst-compressed Arabic variety (minimax parity) instead
+  of by pooled frequency raises the minimum token reduction across four natively written dev sets (MSA, Egyptian,
+  Moroccan, Syrian) at the same budget and fitting text. Stated before running, for the Qwen2.5 base at 1,024 and
+  8,192 tokens with 4M characters per variety: SUPPORTED if the minimum reduction rises by at least 2 percentage
+  points while the mean falls by at most 1 point; FALSIFIED if the minimum rises by less than 1 point or the mean
+  falls by more than 2 points; otherwise inconclusive.'
+baseline: Pooled-frequency continued BPE on the same fitting text and budget; single-variety fits as the specialised
+  reference.
+seed: 20261129
+fit_manifest: data/manifests/fit-native-v3.json
+eval_manifests:
+- data/manifests/wiki-native-v1.json
+- data/manifests/levantine-native-v2.json
+- data/manifests/dialect-ext-v2.json
+split: dev
+bases:
+- name: qwen2.5
+  family: Qwen
+  backend: hf_tokenizers
+  source: Qwen/Qwen2.5-0.5B-Instruct
+  revision: 7ae557604adf67be50417f59c2c2f167def9a775
+  license: Apache-2.0
+- name: llama-3.2
+  family: Llama
+  backend: hf_tokenizers
+  source: NousResearch/Llama-3.2-1B
+  revision: a9745ffc3556f145a830ac0c203509ba860582a3
+  license: Llama 3.2 Community License
+  notes: tokenizer.json has the same git blob id as gated meta-llama/Llama-3.2-1B
+- name: gemma-3
+  family: Gemma
+  backend: hf_tokenizers
+  source: unsloth/gemma-3-270m
+  revision: edcf1fe394ee1168e7c5538afd104cfb1f7947e6
+  license: Gemma Terms of Use
+  notes: ungated mirror; equivalence to the gated original not verifiable without a token
+budgets:
+- 256
+- 512
+- 1024
+- 2048
+- 4096
+- 8192
+route_budgets:
+- 256
+fits:
+- name: msa
+  parts:
+    msa: 4000000
+- name: levantine
+  parts:
+    levantine: 4000000
+- name: egyptian
+  parts:
+    egyptian: 4000000
+- name: moroccan
+  parts:
+    moroccan: 4000000
+- name: mix_1m
+  parts:
+    msa: 1000000
+    levantine: 1000000
+    egyptian: 1000000
+    moroccan: 1000000
+- name: mix_4m
+  parts:
+    msa: 4000000
+    levantine: 4000000
+    egyptian: 4000000
+    moroccan: 4000000
+conditions:
+- method: merge_ext
+  fit: msa
+- method: merge_ext
+  fit: levantine
+- method: merge_ext
+  fit: egyptian
+- method: merge_ext
+  fit: moroccan
+- method: merge_ext
+  fit: mix_1m
+- method: merge_ext
+  fit: mix_4m
+- method: parity_minimax
+  fit: mix_1m
+- method: parity_minimax
+  fit: mix_4m
+- method: parity_weighted
+  fit: mix_4m
+min_word_count: 2
+workers: 6
+bootstrap:
+  n_resamples: 1000
+  confidence: 0.95
+output_dir: reports/vocabulary_adaptation/parity_dev_v1
+artifact_dir: data/processed/vocab/parity_dev_v1

@@ -1,0 +1,83 @@
+{
+  "experiment": "inference-prefill-qwen2.5-0.5b-k32-v2",
+  "kind": "exploratory",
+  "hypothesis": "For meaning-equivalent prompts, prefill latency on a local GPU grows with the prompt's token count, so the Arabic/English token premium appears as a prefill-latency premium. Falsified if the 95% CI of the paired prefill-time ratio (variety / English) includes 1 while the token ratio does not.\n",
+  "baseline": "The parallel English prompt run through the same model in the same session.",
+  "created_utc": "2026-11-30T10:56:46Z",
+  "config_hash": "b7f833fd1e32a39a",
+  "config": {
+    "experiment": "inference-prefill-qwen2.5-0.5b-k32-v2",
+    "kind": "exploratory",
+    "hypothesis": "For meaning-equivalent prompts, prefill latency on a local GPU grows with the prompt's token count, so the Arabic/English token premium appears as a prefill-latency premium. Falsified if the 95% CI of the paired prefill-time ratio (variety / English) includes 1 while the token ratio does not.\n",
+    "baseline": "The parallel English prompt run through the same model in the same session.",
+    "seed": 20261129,
+    "corpus_manifest": "data/manifests/flores-core-v2.json",
+    "split": "dev",
+    "model": {
+      "name": "qwen2.5-0.5b-instruct",
+      "source": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "license": "Apache-2.0",
+      "dtype": "float16"
+    },
+    "varieties": [
+      "eng",
+      "msa",
+      "levantine_north",
+      "egyptian",
+      "msa_romanized"
+    ],
+    "reference_variety": "eng",
+    "sentences_per_prompt": 32,
+    "max_prompts": 30,
+    "decode_tokens": 16,
+    "repeats": 5,
+    "normalization_profile": null,
+    "bootstrap": {
+      "n_resamples": 2000,
+      "confidence": 0.95
+    },
+    "output_dir": "reports/inference_cost/qwen05b_prefill_k32_dev_v2"
+  },
+  "code": {
+    "commit": "7f18557421ee23477e93adb29ca2727ec238485e",
+    "dirty": false,
+    "dirty_scope": [
+      "src",
+      "configs",
+      "data/manifests",
+      "data/sample",
+      "pyproject.toml"
+    ]
+  },
+  "hardware": {
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.12.14",
+    "processor": "x86_64",
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 265",
+    "cpu_logical_cores": 20,
+    "torch": "2.15.0+cu132",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "gpu_memory_gb": 15.9,
+    "cuda": "13.2"
+  },
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "tokenizers": "0.23.3"
+  },
+  "workload": {
+    "wall_seconds": 267.17288825700234,
+    "gpu_hours": 0.07421469118250065,
+    "peak_gpu_memory_mb": 1753.98095703125,
+    "energy_joules": 14877.233715188433,
+    "mean_power_watts": 55.70042897673539,
+    "energy_note": "whole-board NVML power over the timed loop; includes idle draw",
+    "prompt_passes": 750
+  },
+  "artifacts": [
+    "per_prompt.csv",
+    "summary.csv",
+    "run.json"
+  ]
+}

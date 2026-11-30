@@ -1,0 +1,117 @@
+experiment: normalization-token-savings-dialect-ext-v2
+kind: exploratory
+hypothesis: A conservative, typography-only normalization profile reduces token counts of Arabic text under frozen
+  LLM tokenizers. Falsified for a tokenizer/variety if the 95% CI of the token saving includes 0. Individual higher-risk
+  transforms are measured as ablations only; a saving does not show that a transform is safe.
+baseline: Token count of the unmodified text under the same tokenizer.
+seed: 20261129
+corpus_manifest: data/manifests/dialect-ext-v2.json
+split: dev
+reference_variety: eng
+bootstrap:
+  n_resamples: 2000
+  confidence: 0.95
+output_dir: reports/normalization/token_savings_dialect_ext_dev_v2
+tokenizers:
+- name: qwen2.5
+  family: Qwen
+  backend: hf
+  source: Qwen/Qwen2.5-0.5B-Instruct
+  revision: 7ae557604adf67be50417f59c2c2f167def9a775
+  license: Apache-2.0
+- name: llama-3.2
+  family: Llama
+  backend: hf
+  source: NousResearch/Llama-3.2-1B
+  revision: a9745ffc3556f145a830ac0c203509ba860582a3
+  license: Llama 3.2 Community License
+  notes: Ungated mirror; tokenizer.json has the same git blob id (5cc5f00a) as gated meta-llama/Llama-3.2-1B.
+- name: gemma-3
+  family: Gemma
+  backend: hf
+  source: unsloth/gemma-3-270m
+  revision: edcf1fe394ee1168e7c5538afd104cfb1f7947e6
+  license: Gemma Terms of Use
+  notes: Ungated mirror of google/gemma-3-270m (gated); tokenizer files only.
+- name: mistral-nemo
+  family: Mistral
+  backend: hf
+  source: mistralai/Mistral-Nemo-Instruct-2407
+  revision: 04d8a90549d23fc6bd7f642064003592df51e9b3
+  license: Apache-2.0
+  load_kwargs:
+    fix_mistral_regex: true
+  notes: Loaded with the transformers pre-tokenizer regex fix for Mistral tokenizer.json files.
+- name: o200k_base
+  family: OpenAI
+  backend: tiktoken
+  source: o200k_base
+  license: MIT (tiktoken)
+- name: cl100k_base
+  family: OpenAI
+  backend: tiktoken
+  source: cl100k_base
+  license: MIT (tiktoken)
+- name: silma-9b
+  family: SILMA
+  backend: hf
+  source: silma-ai/SILMA-9B-Instruct-v1.0
+  revision: d8f4d2b11a71e10f4231d38f0a343ee49715f392
+  arabic_specific: true
+  license: Gemma Terms of Use
+- name: xlm-roberta
+  family: XLM-R
+  backend: hf
+  source: FacebookAI/xlm-roberta-base
+  revision: e73636d4f797dec63c3081bb6ed5c7b0bb3f2089
+  license: MIT
+normalization_profiles:
+- name: conservative
+  transforms:
+  - nfc
+  - presentation_forms
+  - strip_tatweel
+  - strip_invisible
+  - whitespace
+- name: nfc
+  transforms:
+  - nfc
+- name: presentation_forms
+  transforms:
+  - presentation_forms
+- name: strip_tatweel
+  transforms:
+  - strip_tatweel
+- name: strip_invisible
+  transforms:
+  - strip_invisible
+- name: whitespace
+  transforms:
+  - whitespace
+- name: strip_harakat
+  transforms:
+  - strip_harakat
+- name: strip_shadda_dagger
+  transforms:
+  - strip_shadda_dagger
+- name: alef_variants
+  transforms:
+  - alef_variants
+- name: alef_maqsura
+  transforms:
+  - alef_maqsura
+- name: taa_marbuta
+  transforms:
+  - taa_marbuta
+- name: hamza_carriers
+  transforms:
+  - hamza_carriers
+- name: arabic_indic_digits
+  transforms:
+  - arabic_indic_digits
+- name: arabic_punctuation
+  transforms:
+  - arabic_punctuation
+- name: collapse_elongation
+  transforms:
+  - collapse_elongation

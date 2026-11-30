@@ -1,0 +1,162 @@
+{
+  "experiment": "vocab-transfer-independent-large-dev-v1",
+  "kind": "exploratory",
+  "hypothesis": "Stated before running: the advantage of mixed-variety fitting over MSA-only fitting on independent native dialect text persists at larger budgets with equal fitting-text size (16M characters each). Supported if, at 32,768 added tokens on the Qwen2.5 base, the pooled vocabulary exceeds the MSA-only one by at least 8 percentage points on at least two of the five independent dialect sets; falsified if the gap is under 4 points on all five. Native MSA and translated sets are included to measure what pooling costs MSA. AraToken's 131k-token extension is the external reference, not a controlled comparison.",
+  "baseline": "MSA-only continued BPE at the same budget; single-variety fits and AraToken as references.",
+  "created_utc": "2026-11-30T11:22:08Z",
+  "config_hash": "df389d1405907c43",
+  "config": {
+    "experiment": "vocab-transfer-independent-large-dev-v1",
+    "kind": "exploratory",
+    "hypothesis": "Stated before running: the advantage of mixed-variety fitting over MSA-only fitting on independent native dialect text persists at larger budgets with equal fitting-text size (16M characters each). Supported if, at 32,768 added tokens on the Qwen2.5 base, the pooled vocabulary exceeds the MSA-only one by at least 8 percentage points on at least two of the five independent dialect sets; falsified if the gap is under 4 points on all five. Native MSA and translated sets are included to measure what pooling costs MSA. AraToken's 131k-token extension is the external reference, not a controlled comparison.",
+    "baseline": "MSA-only continued BPE at the same budget; single-variety fits and AraToken as references.",
+    "seed": 20261129,
+    "fit_manifest": "data/manifests/fit-native-v3.json",
+    "eval_manifests": [
+      "data/manifests/independent-native-v1.json",
+      "data/manifests/wiki-native-v1.json",
+      "data/manifests/levantine-native-v2.json"
+    ],
+    "split": "dev",
+    "bases": [
+      {
+        "name": "qwen2.5",
+        "family": "Qwen",
+        "backend": "hf_tokenizers",
+        "source": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+        "load_kwargs": {},
+        "arabic_specific": false,
+        "license": "Apache-2.0",
+        "notes": ""
+      },
+      {
+        "name": "llama-3.2",
+        "family": "Llama",
+        "backend": "hf_tokenizers",
+        "source": "NousResearch/Llama-3.2-1B",
+        "revision": "a9745ffc3556f145a830ac0c203509ba860582a3",
+        "load_kwargs": {},
+        "arabic_specific": false,
+        "license": "Llama 3.2 Community License",
+        "notes": "tokenizer.json has the same git blob id as gated meta-llama/Llama-3.2-1B"
+      },
+      {
+        "name": "gemma-3",
+        "family": "Gemma",
+        "backend": "hf_tokenizers",
+        "source": "unsloth/gemma-3-270m",
+        "revision": "edcf1fe394ee1168e7c5538afd104cfb1f7947e6",
+        "load_kwargs": {},
+        "arabic_specific": false,
+        "license": "Gemma Terms of Use",
+        "notes": "ungated mirror; equivalence to the gated original not verifiable without a token"
+      }
+    ],
+    "budgets": [
+      8192,
+      16384,
+      32768
+    ],
+    "route_budgets": [
+      256
+    ],
+    "fits": [
+      {
+        "name": "msa_16m",
+        "parts": {
+          "msa": 16000000
+        }
+      },
+      {
+        "name": "mix_4m",
+        "parts": {
+          "msa": 4000000,
+          "levantine": 4000000,
+          "egyptian": 4000000,
+          "moroccan": 4000000
+        }
+      }
+    ],
+    "conditions": [
+      {
+        "method": "merge_ext",
+        "fit": "msa_16m"
+      },
+      {
+        "method": "merge_ext",
+        "fit": "mix_4m"
+      }
+    ],
+    "min_word_count": 2,
+    "workers": 6,
+    "bootstrap": {
+      "n_resamples": 1000,
+      "confidence": 0.95
+    },
+    "output_dir": "reports/vocabulary_adaptation/transfer_independent_large_dev_v1",
+    "artifact_dir": "data/processed/vocab/transfer_independent_large_dev_v1"
+  },
+  "code": {
+    "commit": "ff9cd6b119bff2fe789f7ae28210a5437026102e",
+    "dirty": false,
+    "dirty_scope": [
+      "src",
+      "configs",
+      "data/manifests",
+      "data/sample",
+      "pyproject.toml"
+    ]
+  },
+  "hardware": {
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.12.14",
+    "processor": "x86_64",
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 265",
+    "cpu_logical_cores": 20,
+    "torch": "2.15.0+cu132",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "gpu_memory_gb": 15.9,
+    "cuda": "13.2"
+  },
+  "packages": {
+    "tokenizers": "0.23.3",
+    "transformers": "5.24.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1"
+  },
+  "n_samples": 6505,
+  "trained": [
+    {
+      "artifact": "data/processed/vocab/transfer_independent_large_dev_v1/merge_ext__msa_16m__qwen2.5.json",
+      "n_learned": 32768
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_large_dev_v1/merge_ext__msa_16m__llama-3.2.json",
+      "n_learned": 32768
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_large_dev_v1/merge_ext__msa_16m__gemma-3.json",
+      "n_learned": 32768
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_large_dev_v1/merge_ext__mix_4m__qwen2.5.json",
+      "n_learned": 32768
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_large_dev_v1/merge_ext__mix_4m__llama-3.2.json",
+      "n_learned": 32768
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_large_dev_v1/merge_ext__mix_4m__gemma-3.json",
+      "n_learned": 32768
+    }
+  ],
+  "artifacts": [
+    "summary.csv",
+    "diagnostics.csv",
+    "fits.csv",
+    "samples.csv",
+    "run.json"
+  ]
+}

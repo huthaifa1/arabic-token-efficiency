@@ -1,0 +1,6 @@
+# Offline smoke-test corpus: project-authored sentences only. Not for reporting.
+name: seed
+version: v1
+sources:
+  - kind: seed
+    path: data/sample/seed_samples.jsonl

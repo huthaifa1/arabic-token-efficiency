@@ -1,0 +1,157 @@
+{
+  "name": "levantine-native",
+  "version": "v2",
+  "created_utc": "2026-11-30T10:34:18Z",
+  "config_hash": "64c35586cf7cc3e3",
+  "config": {
+    "name": "levantine-native",
+    "version": "v2",
+    "seed": 20261129,
+    "sources": [
+      {
+        "kind": "reserved_lines",
+        "name": "shami-syrian_native",
+        "path": "fit/shami/syrian.txt",
+        "sha256": "ff25c69acaf77879642d899f45b191c58b7968a27c2933e6167c9ce5ad1574ec",
+        "license": "Apache-2.0",
+        "variety": "syrian_native",
+        "script": "Arab",
+        "register": "user-written-web-text",
+        "reserve_percent": 10,
+        "min_chars": 20,
+        "max_samples_per_split": 1000
+      },
+      {
+        "kind": "reserved_lines",
+        "name": "shami-lebanese_native",
+        "path": "fit/shami/Lebanees.txt",
+        "sha256": "ae1d349c39c217416fd38c50aebdc45125f76a3a5b4ec5e98a8cbbf93c1a3751",
+        "license": "Apache-2.0",
+        "variety": "lebanese_native",
+        "script": "Arab",
+        "register": "user-written-web-text",
+        "reserve_percent": 10,
+        "min_chars": 20,
+        "max_samples_per_split": 1000
+      },
+      {
+        "kind": "reserved_lines",
+        "name": "shami-palestinian_native",
+        "path": "fit/shami/Palestinian.txt",
+        "sha256": "c9721dd658286e53a9765fd700168d9d2cd98d2f7be781a493969a449b1c37e9",
+        "license": "Apache-2.0",
+        "variety": "palestinian_native",
+        "script": "Arab",
+        "register": "user-written-web-text",
+        "reserve_percent": 10,
+        "min_chars": 20,
+        "max_samples_per_split": 1000
+      },
+      {
+        "kind": "reserved_lines",
+        "name": "shami-jordanian_native",
+        "path": "fit/shami/jordinian.txt",
+        "sha256": "a3949b16152538abdf7715ff9468ce0fde485613c3a4c349051f7ef5b9122d47",
+        "license": "Apache-2.0",
+        "variety": "jordanian_native",
+        "script": "Arab",
+        "register": "user-written-web-text",
+        "reserve_percent": 10,
+        "min_chars": 20,
+        "max_samples_per_split": 1000
+      }
+    ],
+    "near_duplicate_threshold": 0.8,
+    "containment_threshold": 0.6,
+    "containment_min_chars": 60,
+    "output_dir": "data/processed",
+    "manifest_dir": "data/manifests"
+  },
+  "code": {
+    "commit": "12d9a863b7032cf6fca2bb2086163a8cee0c0fa2",
+    "dirty": true,
+    "dirty_scope": [
+      "src",
+      "configs",
+      "data/manifests",
+      "data/sample",
+      "pyproject.toml"
+    ]
+  },
+  "corpus_file": "data/processed/levantine-native-v2.parquet",
+  "corpus_sha256": "2356c91afbc6ba2d0cc2c80effa316851daa3a2de5efae7f28d669b7f8fa1597",
+  "n_samples": 4619,
+  "counts": [
+    {
+      "split": "dev",
+      "variety": "jordanian_native",
+      "source": "shami-jordanian_native",
+      "n": 298
+    },
+    {
+      "split": "dev",
+      "variety": "lebanese_native",
+      "source": "shami-lebanese_native",
+      "n": 452
+    },
+    {
+      "split": "dev",
+      "variety": "palestinian_native",
+      "source": "shami-palestinian_native",
+      "n": 513
+    },
+    {
+      "split": "dev",
+      "variety": "syrian_native",
+      "source": "shami-syrian_native",
+      "n": 1000
+    },
+    {
+      "split": "heldout",
+      "variety": "jordanian_native",
+      "source": "shami-jordanian_native",
+      "n": 296
+    },
+    {
+      "split": "heldout",
+      "variety": "lebanese_native",
+      "source": "shami-lebanese_native",
+      "n": 537
+    },
+    {
+      "split": "heldout",
+      "variety": "palestinian_native",
+      "source": "shami-palestinian_native",
+      "n": 523
+    },
+    {
+      "split": "heldout",
+      "variety": "syrian_native",
+      "source": "shami-syrian_native",
+      "n": 1000
+    }
+  ],
+  "licenses": [
+    "Apache-2.0"
+  ],
+  "leakage_report": {
+    "threshold": 0.8,
+    "containment_threshold": 0.6,
+    "dev_samples_sharing_documents_with_heldout": 0,
+    "dev_samples_near_duplicate_of_heldout": 2,
+    "parallel_groups_removed_from_dev": 0,
+    "dev_samples_removed": 2,
+    "examples": [
+      {
+        "dev": "shami-lebanese_native:5013",
+        "heldout": "shami-lebanese_native:8950",
+        "jaccard": 0.812
+      },
+      {
+        "dev": "shami-lebanese_native:2710",
+        "heldout": "shami-lebanese_native:5480",
+        "jaccard": 0.876
+      }
+    ]
+  }
+}

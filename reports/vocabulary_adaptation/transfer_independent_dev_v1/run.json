@@ -1,0 +1,268 @@
+{
+  "experiment": "vocab-transfer-independent-dev-v1",
+  "kind": "exploratory",
+  "hypothesis": "Check of the same-source caveat (Candidate A go/no-go, stated in docs/CANDIDATE_INTERVENTIONS.md before this run): on natively written dialect text from sources that contributed nothing to the fitting text, a pooled four-variety vocabulary of 8,192 tokens still beats an MSA-only vocabulary. GO if the pooled reduction exceeds the MSA-only reduction by at least 8 percentage points on at least two independent dialect sets (Qwen2.5 base); NO-GO if the gap is under 4 points on all of them; otherwise inconclusive. The MSA-side cost of pooling was measured separately (4.0 points on native MSA).",
+  "baseline": "MSA-only continued BPE at the same budget; single-variety fits and AraToken as references.",
+  "created_utc": "2026-11-30T11:20:09Z",
+  "config_hash": "8daa294634e81c5b",
+  "config": {
+    "experiment": "vocab-transfer-independent-dev-v1",
+    "kind": "exploratory",
+    "hypothesis": "Check of the same-source caveat (Candidate A go/no-go, stated in docs/CANDIDATE_INTERVENTIONS.md before this run): on natively written dialect text from sources that contributed nothing to the fitting text, a pooled four-variety vocabulary of 8,192 tokens still beats an MSA-only vocabulary. GO if the pooled reduction exceeds the MSA-only reduction by at least 8 percentage points on at least two independent dialect sets (Qwen2.5 base); NO-GO if the gap is under 4 points on all of them; otherwise inconclusive. The MSA-side cost of pooling was measured separately (4.0 points on native MSA).",
+    "baseline": "MSA-only continued BPE at the same budget; single-variety fits and AraToken as references.",
+    "seed": 20261129,
+    "fit_manifest": "data/manifests/fit-native-v3.json",
+    "eval_manifests": [
+      "data/manifests/independent-native-v1.json"
+    ],
+    "split": "dev",
+    "bases": [
+      {
+        "name": "qwen2.5",
+        "family": "Qwen",
+        "backend": "hf_tokenizers",
+        "source": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+        "load_kwargs": {},
+        "arabic_specific": false,
+        "license": "Apache-2.0",
+        "notes": ""
+      },
+      {
+        "name": "llama-3.2",
+        "family": "Llama",
+        "backend": "hf_tokenizers",
+        "source": "NousResearch/Llama-3.2-1B",
+        "revision": "a9745ffc3556f145a830ac0c203509ba860582a3",
+        "load_kwargs": {},
+        "arabic_specific": false,
+        "license": "Llama 3.2 Community License",
+        "notes": "tokenizer.json has the same git blob id as gated meta-llama/Llama-3.2-1B"
+      },
+      {
+        "name": "gemma-3",
+        "family": "Gemma",
+        "backend": "hf_tokenizers",
+        "source": "unsloth/gemma-3-270m",
+        "revision": "edcf1fe394ee1168e7c5538afd104cfb1f7947e6",
+        "load_kwargs": {},
+        "arabic_specific": false,
+        "license": "Gemma Terms of Use",
+        "notes": "ungated mirror; equivalence to the gated original not verifiable without a token"
+      }
+    ],
+    "budgets": [
+      1024,
+      8192
+    ],
+    "route_budgets": [
+      256
+    ],
+    "fits": [
+      {
+        "name": "msa",
+        "parts": {
+          "msa": 4000000
+        }
+      },
+      {
+        "name": "levantine",
+        "parts": {
+          "levantine": 4000000
+        }
+      },
+      {
+        "name": "egyptian",
+        "parts": {
+          "egyptian": 4000000
+        }
+      },
+      {
+        "name": "moroccan",
+        "parts": {
+          "moroccan": 4000000
+        }
+      },
+      {
+        "name": "mix_1m",
+        "parts": {
+          "msa": 1000000,
+          "levantine": 1000000,
+          "egyptian": 1000000,
+          "moroccan": 1000000
+        }
+      },
+      {
+        "name": "mix_4m",
+        "parts": {
+          "msa": 4000000,
+          "levantine": 4000000,
+          "egyptian": 4000000,
+          "moroccan": 4000000
+        }
+      }
+    ],
+    "conditions": [
+      {
+        "method": "merge_ext",
+        "fit": "msa"
+      },
+      {
+        "method": "merge_ext",
+        "fit": "levantine"
+      },
+      {
+        "method": "merge_ext",
+        "fit": "egyptian"
+      },
+      {
+        "method": "merge_ext",
+        "fit": "moroccan"
+      },
+      {
+        "method": "merge_ext",
+        "fit": "mix_4m"
+      },
+      {
+        "method": "parity_minimax",
+        "fit": "mix_4m"
+      }
+    ],
+    "min_word_count": 2,
+    "workers": 6,
+    "bootstrap": {
+      "n_resamples": 1000,
+      "confidence": 0.95
+    },
+    "output_dir": "reports/vocabulary_adaptation/transfer_independent_dev_v1",
+    "artifact_dir": "data/processed/vocab/transfer_independent_dev_v1"
+  },
+  "code": {
+    "commit": "a011f3feba80f4443fc84e71283a5d6b3d4b251f",
+    "dirty": false,
+    "dirty_scope": [
+      "src",
+      "configs",
+      "data/manifests",
+      "data/sample",
+      "pyproject.toml"
+    ]
+  },
+  "hardware": {
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.12.14",
+    "processor": "x86_64",
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 265",
+    "cpu_logical_cores": 20,
+    "torch": "2.15.0+cu132",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "gpu_memory_gb": 15.9,
+    "cuda": "13.2"
+  },
+  "packages": {
+    "tokenizers": "0.23.3",
+    "transformers": "5.24.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1"
+  },
+  "n_samples": 1698,
+  "trained": [
+    {
+      "artifact": "data/processed/vocab/transfer_independent_dev_v1/merge_ext__msa__qwen2.5.json",
+      "n_learned": 8192
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_dev_v1/merge_ext__msa__llama-3.2.json",
+      "n_learned": 8192
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_dev_v1/merge_ext__msa__gemma-3.json",
+      "n_learned": 8192
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_dev_v1/merge_ext__levantine__qwen2.5.json",
+      "n_learned": 8192
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_dev_v1/merge_ext__levantine__llama-3.2.json",
+      "n_learned": 8192
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_dev_v1/merge_ext__levantine__gemma-3.json",
+      "n_learned": 8192
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_dev_v1/merge_ext__egyptian__qwen2.5.json",
+      "n_learned": 8192
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_dev_v1/merge_ext__egyptian__llama-3.2.json",
+      "n_learned": 8192
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_dev_v1/merge_ext__egyptian__gemma-3.json",
+      "n_learned": 8192
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_dev_v1/merge_ext__moroccan__qwen2.5.json",
+      "n_learned": 8192
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_dev_v1/merge_ext__moroccan__llama-3.2.json",
+      "n_learned": 8192
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_dev_v1/merge_ext__moroccan__gemma-3.json",
+      "n_learned": 8192
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_dev_v1/merge_ext__mix_4m__qwen2.5.json",
+      "n_learned": 8192
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_dev_v1/merge_ext__mix_4m__llama-3.2.json",
+      "n_learned": 8192
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_dev_v1/merge_ext__mix_4m__gemma-3.json",
+      "n_learned": 8192
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_dev_v1/parity_minimax__mix_4m__qwen2.5.json",
+      "n_learned": 8192,
+      "merges_served": {
+        "egyptian": 51,
+        "levantine": 2140,
+        "moroccan": 167,
+        "msa": 5834
+      }
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_dev_v1/parity_minimax__mix_4m__llama-3.2.json",
+      "n_learned": 8192,
+      "merges_served": {
+        "egyptian": 247,
+        "levantine": 2018,
+        "moroccan": 190,
+        "msa": 5737
+      }
+    },
+    {
+      "artifact": "data/processed/vocab/transfer_independent_dev_v1/parity_minimax__mix_4m__gemma-3.json",
+      "n_learned": 8192,
+      "merges_served": {
+        "egyptian": 52,
+        "levantine": 2843,
+        "moroccan": 115,
+        "msa": 5182
+      }
+    }
+  ],
+  "artifacts": [
+    "summary.csv",
+    "diagnostics.csv",
+    "fits.csv",
+    "samples.csv",
+    "run.json"
+  ]
+}

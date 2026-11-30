@@ -1,0 +1,143 @@
+{
+  "experiment": "baseline-arabic-specific-tokenizers-wiki_native-v1",
+  "kind": "exploratory",
+  "hypothesis": "Tokenizers built or extended specifically for Arabic spend fewer tokens on Arabic dev text than the general-purpose tokenizer they would replace, on MSA and on dialects. Falsified per tokenizer if its token count on a variety is not below that of qwen3 (the base that AraToken extends).",
+  "baseline": "qwen3 token count on the same text; parallel English under the same tokenizer for parity.",
+  "created_utc": "2026-11-30T10:53:28Z",
+  "config_hash": "24bd2e09aa37d9e7",
+  "config": {
+    "experiment": "baseline-arabic-specific-tokenizers-wiki_native-v1",
+    "kind": "exploratory",
+    "hypothesis": "Tokenizers built or extended specifically for Arabic spend fewer tokens on Arabic dev text than the general-purpose tokenizer they would replace, on MSA and on dialects. Falsified per tokenizer if its token count on a variety is not below that of qwen3 (the base that AraToken extends).",
+    "baseline": "qwen3 token count on the same text; parallel English under the same tokenizer for parity.",
+    "seed": 20261129,
+    "corpus_manifest": "data/manifests/wiki-native-v1.json",
+    "split": "dev",
+    "tokenizers": [
+      {
+        "name": "qwen3",
+        "family": "Qwen",
+        "backend": "hf_tokenizers",
+        "source": "Qwen/Qwen3-0.6B",
+        "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+        "load_kwargs": {},
+        "arabic_specific": false,
+        "license": "Apache-2.0",
+        "notes": ""
+      },
+      {
+        "name": "qwen3.5",
+        "family": "Qwen",
+        "backend": "hf_tokenizers",
+        "source": "Qwen/Qwen3.5-0.8B",
+        "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+        "load_kwargs": {},
+        "arabic_specific": false,
+        "license": "Apache-2.0",
+        "notes": ""
+      },
+      {
+        "name": "aratoken-qwen3-ext",
+        "family": "AraToken",
+        "backend": "hf",
+        "source": "mariklolik/AraToken",
+        "revision": "6feb597abc5cb579077e57faebde1cf45813c771",
+        "load_kwargs": {
+          "subfolder": "extended/fw2hq-alif-preserve-150k"
+        },
+        "arabic_specific": true,
+        "license": "Apache-2.0",
+        "notes": "Qwen3 tokenizer extended by the AraToken authors (alif-preserving variant)."
+      },
+      {
+        "name": "jais-590m",
+        "family": "Jais",
+        "backend": "hf_tokenizers",
+        "source": "inception42/jais-family-590m",
+        "revision": "b3aee8237e54f9f714c08cde4f4382590b744984",
+        "load_kwargs": {},
+        "arabic_specific": true,
+        "license": "Apache-2.0",
+        "notes": ""
+      },
+      {
+        "name": "acegpt-v2",
+        "family": "AceGPT",
+        "backend": "hf_tokenizers",
+        "source": "FreedomIntelligence/AceGPT-v2-8B-Chat",
+        "revision": "562d0998c03c02d315e346f81650a43955711901",
+        "load_kwargs": {},
+        "arabic_specific": true,
+        "license": "Apache-2.0 tag; possibly Llama 3 tokenizer",
+        "notes": ""
+      },
+      {
+        "name": "aragpt2",
+        "family": "AraGPT2",
+        "backend": "hf_tokenizers",
+        "source": "aubmindlab/aragpt2-base",
+        "revision": "257d7289dac3605a6cd903ff71d67a52fc5d09aa",
+        "load_kwargs": {},
+        "arabic_specific": true,
+        "license": "custom AUB licence",
+        "notes": ""
+      },
+      {
+        "name": "allam-7b",
+        "family": "ALLaM",
+        "backend": "hf",
+        "source": "humain-ai/ALLaM-7B-Instruct-preview",
+        "revision": "a28dd1e67420cde72d3629c8633a974cf7d9c366",
+        "load_kwargs": {},
+        "arabic_specific": true,
+        "license": "Apache-2.0",
+        "notes": ""
+      }
+    ],
+    "reference_variety": "eng",
+    "normalization_profiles": [],
+    "bootstrap": {
+      "n_resamples": 1000,
+      "confidence": 0.95
+    },
+    "latency_repeats": 1,
+    "output_dir": "reports/baseline/arabic_specific_wiki_native_dev_v1"
+  },
+  "code": {
+    "commit": "4ae724be0a51eb49fd436472ad7e2a0255a433b7",
+    "dirty": false,
+    "dirty_scope": [
+      "src",
+      "configs",
+      "data/manifests",
+      "data/sample",
+      "pyproject.toml"
+    ]
+  },
+  "hardware": {
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.12.14",
+    "processor": "x86_64",
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 265",
+    "cpu_logical_cores": 20,
+    "torch": "2.15.0+cu132",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "gpu_memory_gb": 15.9,
+    "cuda": "13.2"
+  },
+  "packages": {
+    "tokenizers": "0.23.3",
+    "transformers": "5.24.1",
+    "tiktoken": "0.14.0",
+    "sentencepiece": "0.2.3"
+  },
+  "n_samples": 2544,
+  "artifacts": [
+    "latency.csv",
+    "parity_vs_eng.csv",
+    "parity_vs_msa.csv",
+    "per_sample.parquet",
+    "summary.csv",
+    "tokenizers.csv"
+  ]
+}

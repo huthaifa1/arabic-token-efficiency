@@ -1,0 +1,150 @@
+{
+  "name": "native",
+  "version": "v3",
+  "purpose": "tokenizer fitting only; never used for evaluation",
+  "created_utc": "2026-11-30T10:39:08Z",
+  "config_hash": "c483c98836e99078",
+  "code": {
+    "commit": "4bc1130b00ae9e1dc83318623a1cc37b320366d7",
+    "dirty": true,
+    "dirty_scope": [
+      "src",
+      "configs",
+      "data/manifests",
+      "data/sample",
+      "pyproject.toml"
+    ]
+  },
+  "evaluation_sentence_keys_checked": 56242,
+  "varieties": [
+    {
+      "variety": "msa",
+      "file": "data/processed/fit/native-v3/msa.txt",
+      "sha256": "d9958980a61f2be03f1a1cb38dc9d76e48cfca4ab1895e95810700ffac551678",
+      "license": "CC-BY-SA-3.0 / GFDL",
+      "provenance": "Arabic Wikipedia dump 2023-11-01, shard 0, articles of at least 1,500 characters",
+      "authored": "native",
+      "sources": [
+        {
+          "path": "wikipedia/20231101.ar/train-00000-of-00007.parquet",
+          "sha256": "6de412f7c2c02369f90190172c92f251ca72536146784468ffad1eddeaac8035",
+          "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.ar/train-00000-of-00007.parquet"
+        }
+      ],
+      "documents_used": 5325,
+      "chars": 16001298,
+      "lines_dropped_as_evaluation_text": 728,
+      "lines_reserved_for_evaluation": 16204
+    },
+    {
+      "variety": "egyptian",
+      "file": "data/processed/fit/native-v3/egyptian.txt",
+      "sha256": "0644696f8767509f7afd31dca4268fb90427c716b831e64bf403eefe79c1ca17",
+      "license": "CC-BY-SA-3.0 / GFDL",
+      "provenance": "Egyptian Arabic Wikipedia dump 2023-11-01, shard 0, articles of at least 1,500 characters (0.8% of articles; the rest are mostly template-generated stubs)",
+      "authored": "native-with-bot-content",
+      "sources": [
+        {
+          "path": "wikipedia/20231101.arz/train-00000-of-00003.parquet",
+          "sha256": "e73a895d021731f7c72b891a78602106f4801dec6e24fc30432bce7700656494",
+          "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.arz/train-00000-of-00003.parquet"
+        }
+      ],
+      "documents_used": 1582,
+      "chars": 4003907,
+      "lines_dropped_as_evaluation_text": 15,
+      "lines_reserved_for_evaluation": 6493
+    },
+    {
+      "variety": "moroccan",
+      "file": "data/processed/fit/native-v3/moroccan.txt",
+      "sha256": "8f870de24424642f1a11f1c0301e73b327f8d7836991d97a22a802691fcadb01",
+      "license": "CC-BY-SA-3.0 / GFDL",
+      "provenance": "Moroccan Arabic Wikipedia dump 2023-11-01, articles of at least 500 characters",
+      "authored": "native-with-bot-content",
+      "sources": [
+        {
+          "path": "wikipedia/20231101.ary/train-00000-of-00001.parquet",
+          "sha256": "cb1f0c4c60007e55f4f8d0362fc3af8630f9bd926809e4421ffa48b1dedc1732",
+          "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.ary/train-00000-of-00001.parquet"
+        }
+      ],
+      "documents_used": 4565,
+      "chars": 4000096,
+      "lines_dropped_as_evaluation_text": 715,
+      "lines_reserved_for_evaluation": 4592
+    },
+    {
+      "variety": "levantine",
+      "file": "data/processed/fit/native-v3/levantine.txt",
+      "sha256": "dafc2095fd5d6b5b32bbd8b6fc2ae10987fa31eec61fca6601acc450f74edc2d",
+      "license": "Apache-2.0",
+      "provenance": "Shami corpus (GU-CLASP), Syrian, Lebanese, Palestinian and Jordanian files; user-written web text",
+      "authored": "native",
+      "sources": [
+        {
+          "path": "shami/syrian.txt",
+          "sha256": "ff25c69acaf77879642d899f45b191c58b7968a27c2933e6167c9ce5ad1574ec",
+          "url": "https://raw.githubusercontent.com/GU-CLASP/shami-corpus/897e088f3352bcf964d98ebc650a5a192fe2d1a5/Data/syrian.txt"
+        },
+        {
+          "path": "shami/Lebanees.txt",
+          "sha256": "ae1d349c39c217416fd38c50aebdc45125f76a3a5b4ec5e98a8cbbf93c1a3751",
+          "url": "https://raw.githubusercontent.com/GU-CLASP/shami-corpus/897e088f3352bcf964d98ebc650a5a192fe2d1a5/Data/Lebanees.txt"
+        },
+        {
+          "path": "shami/Palestinian.txt",
+          "sha256": "c9721dd658286e53a9765fd700168d9d2cd98d2f7be781a493969a449b1c37e9",
+          "url": "https://raw.githubusercontent.com/GU-CLASP/shami-corpus/897e088f3352bcf964d98ebc650a5a192fe2d1a5/Data/Palestinian.txt"
+        },
+        {
+          "path": "shami/jordinian.txt",
+          "sha256": "a3949b16152538abdf7715ff9468ce0fde485613c3a4c349051f7ef5b9122d47",
+          "url": "https://raw.githubusercontent.com/GU-CLASP/shami-corpus/897e088f3352bcf964d98ebc650a5a192fe2d1a5/Data/jordinian.txt"
+        }
+      ],
+      "documents_used": 64224,
+      "chars": 4000021,
+      "lines_dropped_as_evaluation_text": 0,
+      "lines_reserved_for_evaluation": 6377
+    },
+    {
+      "variety": "syrian",
+      "file": "data/processed/fit/native-v3/syrian.txt",
+      "sha256": "01b501e4e0b9354ce25bf84c2fb05c45fbe7ef1d1682a0949ff0fb048caedc18",
+      "license": "Apache-2.0",
+      "provenance": "Shami corpus (GU-CLASP), Syrian file only",
+      "authored": "native",
+      "sources": [
+        {
+          "path": "shami/syrian.txt",
+          "sha256": "ff25c69acaf77879642d899f45b191c58b7968a27c2933e6167c9ce5ad1574ec",
+          "url": "https://raw.githubusercontent.com/GU-CLASP/shami-corpus/897e088f3352bcf964d98ebc650a5a192fe2d1a5/Data/syrian.txt"
+        }
+      ],
+      "documents_used": 37759,
+      "chars": 2286017,
+      "lines_dropped_as_evaluation_text": 0,
+      "lines_reserved_for_evaluation": 3785
+    },
+    {
+      "variety": "eng",
+      "file": "data/processed/fit/native-v3/eng.txt",
+      "sha256": "134b2ef88057b7ccca68159c91879e4d58547c83a519993bbd6318a07193262f",
+      "license": "CC-BY-SA-3.0 / GFDL",
+      "provenance": "English Wikipedia dump 2023-11-01, shard 0, articles of at least 1,500 characters",
+      "authored": "native",
+      "sources": [
+        {
+          "path": "wikipedia/20231101.en/train-00000-of-00041.parquet",
+          "sha256": "382e7f6f09e488b24793a7f7cfc659879d5a22da2cf2efec6491665f0c019677",
+          "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00000-of-00041.parquet"
+        }
+      ],
+      "documents_used": 1129,
+      "chars": 4003904,
+      "lines_dropped_as_evaluation_text": 0,
+      "lines_reserved_for_evaluation": 0
+    }
+  ]
+}

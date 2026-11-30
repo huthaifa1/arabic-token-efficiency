@@ -1,0 +1,231 @@
+{
+  "name": "wiki-native",
+  "version": "v1",
+  "created_utc": "2026-11-30T10:38:53Z",
+  "config_hash": "14091b12def398bf",
+  "config": {
+    "name": "wiki-native",
+    "version": "v1",
+    "seed": 20261129,
+    "sources": [
+      {
+        "kind": "reserved_lines",
+        "name": "wikipedia-ar",
+        "path": "fit/wikipedia/20231101.ar/train-00000-of-00007.parquet",
+        "sha256": "6de412f7c2c02369f90190172c92f251ca72536146784468ffad1eddeaac8035",
+        "license": "CC-BY-SA-3.0 / GFDL",
+        "variety": "msa_native",
+        "script": "Arab",
+        "register": "encyclopedic",
+        "reserve_percent": 10,
+        "format": "wikipedia_parquet",
+        "min_doc_chars": 1500,
+        "min_chars": 60,
+        "max_chars": 600,
+        "max_samples_per_split": 1000
+      },
+      {
+        "kind": "reserved_lines",
+        "name": "wikipedia-arz",
+        "path": "fit/wikipedia/20231101.arz/train-00000-of-00003.parquet",
+        "sha256": "e73a895d021731f7c72b891a78602106f4801dec6e24fc30432bce7700656494",
+        "license": "CC-BY-SA-3.0 / GFDL",
+        "variety": "egyptian_native",
+        "script": "Arab",
+        "register": "encyclopedic",
+        "reserve_percent": 10,
+        "format": "wikipedia_parquet",
+        "min_doc_chars": 1500,
+        "min_chars": 60,
+        "max_chars": 600,
+        "max_samples_per_split": 1000
+      },
+      {
+        "kind": "reserved_lines",
+        "name": "wikipedia-ary",
+        "path": "fit/wikipedia/20231101.ary/train-00000-of-00001.parquet",
+        "sha256": "cb1f0c4c60007e55f4f8d0362fc3af8630f9bd926809e4421ffa48b1dedc1732",
+        "license": "CC-BY-SA-3.0 / GFDL",
+        "variety": "moroccan_native",
+        "script": "Arab",
+        "register": "encyclopedic",
+        "reserve_percent": 10,
+        "format": "wikipedia_parquet",
+        "min_doc_chars": 500,
+        "min_chars": 60,
+        "max_chars": 600,
+        "max_samples_per_split": 1000
+      }
+    ],
+    "near_duplicate_threshold": 0.8,
+    "containment_threshold": 0.6,
+    "containment_min_chars": 60,
+    "output_dir": "data/processed",
+    "manifest_dir": "data/manifests"
+  },
+  "code": {
+    "commit": "4bc1130b00ae9e1dc83318623a1cc37b320366d7",
+    "dirty": false,
+    "dirty_scope": [
+      "src",
+      "configs",
+      "data/manifests",
+      "data/sample",
+      "pyproject.toml"
+    ]
+  },
+  "corpus_file": "data/processed/wiki-native-v1.parquet",
+  "corpus_sha256": "f1eef65f2792ba6a07947cd93914cf3ae788ecd418ab8fcbec5e4486e663010c",
+  "n_samples": 5484,
+  "counts": [
+    {
+      "split": "dev",
+      "variety": "egyptian_native",
+      "source": "wikipedia-arz",
+      "n": 924
+    },
+    {
+      "split": "dev",
+      "variety": "moroccan_native",
+      "source": "wikipedia-ary",
+      "n": 650
+    },
+    {
+      "split": "dev",
+      "variety": "msa_native",
+      "source": "wikipedia-ar",
+      "n": 970
+    },
+    {
+      "split": "heldout",
+      "variety": "egyptian_native",
+      "source": "wikipedia-arz",
+      "n": 1000
+    },
+    {
+      "split": "heldout",
+      "variety": "moroccan_native",
+      "source": "wikipedia-ary",
+      "n": 940
+    },
+    {
+      "split": "heldout",
+      "variety": "msa_native",
+      "source": "wikipedia-ar",
+      "n": 1000
+    }
+  ],
+  "licenses": [
+    "CC-BY-SA-3.0 / GFDL"
+  ],
+  "leakage_report": {
+    "threshold": 0.8,
+    "containment_threshold": 0.6,
+    "dev_samples_sharing_documents_with_heldout": 0,
+    "dev_samples_near_duplicate_of_heldout": 349,
+    "parallel_groups_removed_from_dev": 0,
+    "dev_samples_removed": 349,
+    "examples": [
+      {
+        "dev": "wikipedia-arz:39364",
+        "heldout": "wikipedia-arz:39823",
+        "jaccard": 0.536
+      },
+      {
+        "dev": "wikipedia-arz:39364",
+        "heldout": "wikipedia-arz:37977",
+        "jaccard": 0.427
+      },
+      {
+        "dev": "wikipedia-arz:39364",
+        "heldout": "wikipedia-arz:39988",
+        "jaccard": 0.432
+      },
+      {
+        "dev": "wikipedia-arz:39364",
+        "heldout": "wikipedia-arz:38671",
+        "jaccard": 0.459
+      },
+      {
+        "dev": "wikipedia-arz:39364",
+        "heldout": "wikipedia-arz:39558",
+        "jaccard": 0.442
+      },
+      {
+        "dev": "wikipedia-arz:39364",
+        "heldout": "wikipedia-arz:37537",
+        "jaccard": 0.556
+      },
+      {
+        "dev": "wikipedia-arz:39364",
+        "heldout": "wikipedia-arz:39365",
+        "jaccard": 0.886
+      },
+      {
+        "dev": "wikipedia-arz:39364",
+        "heldout": "wikipedia-arz:36360",
+        "jaccard": 0.432
+      },
+      {
+        "dev": "wikipedia-arz:39364",
+        "heldout": "wikipedia-arz:38754",
+        "jaccard": 0.57
+      },
+      {
+        "dev": "wikipedia-arz:39364",
+        "heldout": "wikipedia-arz:37475",
+        "jaccard": 0.435
+      },
+      {
+        "dev": "wikipedia-arz:39364",
+        "heldout": "wikipedia-arz:34412",
+        "jaccard": 0.564
+      },
+      {
+        "dev": "wikipedia-arz:39364",
+        "heldout": "wikipedia-arz:34913",
+        "jaccard": 0.435
+      },
+      {
+        "dev": "wikipedia-arz:39364",
+        "heldout": "wikipedia-arz:36156",
+        "jaccard": 0.564
+      },
+      {
+        "dev": "wikipedia-arz:39364",
+        "heldout": "wikipedia-arz:37447",
+        "jaccard": 0.557
+      },
+      {
+        "dev": "wikipedia-arz:39364",
+        "heldout": "wikipedia-arz:37943",
+        "jaccard": 0.425
+      },
+      {
+        "dev": "wikipedia-arz:39364",
+        "heldout": "wikipedia-arz:34680",
+        "jaccard": 0.564
+      },
+      {
+        "dev": "wikipedia-arz:39364",
+        "heldout": "wikipedia-arz:34396",
+        "jaccard": 0.564
+      },
+      {
+        "dev": "wikipedia-arz:39364",
+        "heldout": "wikipedia-arz:37446",
+        "jaccard": 0.557
+      },
+      {
+        "dev": "wikipedia-arz:39364",
+        "heldout": "wikipedia-arz:37822",
+        "jaccard": 0.435
+      },
+      {
+        "dev": "wikipedia-arz:39364",
+        "heldout": "wikipedia-arz:33873",
+        "jaccard": 0.435
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+method,fit,base,roundtrip_failures,fallback_words,alphabet_size
+merge_ext,msa_16m,qwen2.5,0,0,
+merge_ext,msa_16m,llama-3.2,0,0,
+merge_ext,msa_16m,gemma-3,0,0,
+merge_ext,mix_4m,qwen2.5,0,0,
+merge_ext,mix_4m,llama-3.2,0,0,
+merge_ext,mix_4m,gemma-3,0,0,

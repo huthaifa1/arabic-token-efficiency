@@ -1,0 +1,29 @@
+experiment: inference-prefill-qwen2.5-0.5b-k1-v2
+kind: exploratory
+hypothesis: 'For meaning-equivalent prompts, prefill latency on a local GPU grows with the prompt''s token count,
+  so the Arabic/English token premium appears as a prefill-latency premium. Falsified if the 95% CI of the paired
+  prefill-time ratio (variety / English) includes 1 while the token ratio does not.
+
+  '
+baseline: The parallel English prompt run through the same model in the same session.
+seed: 20261129
+corpus_manifest: data/manifests/flores-core-v2.json
+split: dev
+model:
+  name: qwen2.5-0.5b-instruct
+  source: Qwen/Qwen2.5-0.5B-Instruct
+  revision: 7ae557604adf67be50417f59c2c2f167def9a775
+  license: Apache-2.0
+  dtype: float16
+varieties:
+- eng
+- msa
+- levantine_north
+- egyptian
+- msa_romanized
+reference_variety: eng
+sentences_per_prompt: 1
+max_prompts: 60
+decode_tokens: 16
+repeats: 5
+output_dir: reports/inference_cost/qwen05b_prefill_k1_dev_v2

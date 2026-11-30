@@ -1,0 +1,46 @@
+# Offline normalization demo: reference segmenters only, nothing is downloaded.
+experiment: demo-normalization-offline
+kind: exploratory
+hypothesis: 'Harness demonstration only: the conservative profile and three single transforms run end
+  to end on the bundled synthetic sample, which contains constructed tatweel, diacritic and elongation
+  examples.'
+baseline: Token count of the unmodified text under the same tokenizer.
+seed: 20261129
+corpus_manifest: data/manifests/seed-v1.json
+split: dev
+reference_variety: eng
+bootstrap:
+  n_resamples: 500
+  confidence: 0.95
+output_dir: reports/demo/normalization_offline
+tokenizers:
+- name: utf8-bytes
+  family: builtin
+  backend: builtin
+  source: utf8-bytes
+  license: n/a
+- name: characters
+  family: builtin
+  backend: builtin
+  source: characters
+  license: n/a
+normalization_profiles:
+- name: conservative
+  transforms:
+  - nfc
+  - presentation_forms
+  - strip_tatweel
+  - strip_invisible
+  - whitespace
+- name: strip_tatweel
+  transforms:
+  - strip_tatweel
+- name: strip_harakat
+  transforms:
+  - strip_harakat
+- name: collapse_elongation
+  transforms:
+  - collapse_elongation
+- name: taa_marbuta
+  transforms:
+  - taa_marbuta

@@ -1,0 +1,212 @@
+{
+  "name": "flores-core",
+  "version": "v2",
+  "created_utc": "2026-11-30T10:34:15Z",
+  "config_hash": "2a9a0c47e7afa445",
+  "config": {
+    "name": "flores-core",
+    "version": "v2",
+    "seed": 20261129,
+    "sources": [
+      {
+        "kind": "flores200",
+        "url": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
+        "sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+        "varieties": {
+          "eng_Latn": "eng",
+          "arb_Arab": "msa",
+          "apc_Arab": "levantine_north",
+          "ajp_Arab": "levantine_south",
+          "arz_Arab": "egyptian",
+          "ars_Arab": "najdi",
+          "acm_Arab": "mesopotamian",
+          "acq_Arab": "taizzi_adeni",
+          "aeb_Arab": "tunisian",
+          "ary_Arab": "moroccan",
+          "arb_Latn": "msa_romanized"
+        }
+      }
+    ],
+    "near_duplicate_threshold": 0.8,
+    "containment_threshold": 0.6,
+    "containment_min_chars": 60,
+    "output_dir": "data/processed",
+    "manifest_dir": "data/manifests"
+  },
+  "code": {
+    "commit": "12d9a863b7032cf6fca2bb2086163a8cee0c0fa2",
+    "dirty": true,
+    "dirty_scope": [
+      "src",
+      "configs",
+      "data/manifests",
+      "data/sample",
+      "pyproject.toml"
+    ]
+  },
+  "corpus_file": "data/processed/flores-core-v2.parquet",
+  "corpus_sha256": "70addcf07af15a604db2f6ed8363c29aee5ad9b71d1a221f042563e49bf28ce2",
+  "n_samples": 22066,
+  "counts": [
+    {
+      "split": "dev",
+      "variety": "egyptian",
+      "source": "flores200/arz_Arab",
+      "n": 994
+    },
+    {
+      "split": "dev",
+      "variety": "eng",
+      "source": "flores200/eng_Latn",
+      "n": 994
+    },
+    {
+      "split": "dev",
+      "variety": "levantine_north",
+      "source": "flores200/apc_Arab",
+      "n": 994
+    },
+    {
+      "split": "dev",
+      "variety": "levantine_south",
+      "source": "flores200/ajp_Arab",
+      "n": 994
+    },
+    {
+      "split": "dev",
+      "variety": "mesopotamian",
+      "source": "flores200/acm_Arab",
+      "n": 994
+    },
+    {
+      "split": "dev",
+      "variety": "moroccan",
+      "source": "flores200/ary_Arab",
+      "n": 994
+    },
+    {
+      "split": "dev",
+      "variety": "msa",
+      "source": "flores200/arb_Arab",
+      "n": 994
+    },
+    {
+      "split": "dev",
+      "variety": "msa_romanized",
+      "source": "flores200/arb_Latn",
+      "n": 994
+    },
+    {
+      "split": "dev",
+      "variety": "najdi",
+      "source": "flores200/ars_Arab",
+      "n": 994
+    },
+    {
+      "split": "dev",
+      "variety": "taizzi_adeni",
+      "source": "flores200/acq_Arab",
+      "n": 994
+    },
+    {
+      "split": "dev",
+      "variety": "tunisian",
+      "source": "flores200/aeb_Arab",
+      "n": 994
+    },
+    {
+      "split": "heldout",
+      "variety": "egyptian",
+      "source": "flores200/arz_Arab",
+      "n": 1012
+    },
+    {
+      "split": "heldout",
+      "variety": "eng",
+      "source": "flores200/eng_Latn",
+      "n": 1012
+    },
+    {
+      "split": "heldout",
+      "variety": "levantine_north",
+      "source": "flores200/apc_Arab",
+      "n": 1012
+    },
+    {
+      "split": "heldout",
+      "variety": "levantine_south",
+      "source": "flores200/ajp_Arab",
+      "n": 1012
+    },
+    {
+      "split": "heldout",
+      "variety": "mesopotamian",
+      "source": "flores200/acm_Arab",
+      "n": 1012
+    },
+    {
+      "split": "heldout",
+      "variety": "moroccan",
+      "source": "flores200/ary_Arab",
+      "n": 1012
+    },
+    {
+      "split": "heldout",
+      "variety": "msa",
+      "source": "flores200/arb_Arab",
+      "n": 1012
+    },
+    {
+      "split": "heldout",
+      "variety": "msa_romanized",
+      "source": "flores200/arb_Latn",
+      "n": 1012
+    },
+    {
+      "split": "heldout",
+      "variety": "najdi",
+      "source": "flores200/ars_Arab",
+      "n": 1012
+    },
+    {
+      "split": "heldout",
+      "variety": "taizzi_adeni",
+      "source": "flores200/acq_Arab",
+      "n": 1012
+    },
+    {
+      "split": "heldout",
+      "variety": "tunisian",
+      "source": "flores200/aeb_Arab",
+      "n": 1012
+    }
+  ],
+  "licenses": [
+    "CC-BY-SA-4.0"
+  ],
+  "leakage_report": {
+    "threshold": 0.8,
+    "containment_threshold": 0.6,
+    "dev_samples_sharing_documents_with_heldout": 0,
+    "dev_samples_near_duplicate_of_heldout": 3,
+    "parallel_groups_removed_from_dev": 3,
+    "dev_samples_removed": 33,
+    "examples": [
+      {
+        "dev": "flores200:eng_Latn:dev:323",
+        "heldout": "flores200:eng_Latn:devtest:80",
+        "jaccard": 0.413
+      },
+      {
+        "dev": "flores200:ary_Arab:dev:365",
+        "heldout": "flores200:ary_Arab:devtest:357",
+        "jaccard": 1.0
+      },
+      {
+        "dev": "flores200:ary_Arab:dev:602",
+        "heldout": "flores200:ary_Arab:devtest:643",
+        "jaccard": 1.0
+      }
+    ]
+  }
+}

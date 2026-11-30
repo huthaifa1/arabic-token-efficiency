@@ -1,0 +1,43 @@
+experiment: input-only-distill-qwen05b-b4096-v1
+kind: exploratory
+hypothesis: 'Replication-style pilot of input-only vocabulary extension (cf. Token Distillation, Dobler et al. 2025):
+  with the model frozen and only the new input-embedding rows trained by self-distillation, a prompt written with
+  4096 merged super-tokens predicts its base-token continuation almost as well as the raw prompt. Mean-of-constituents
+  initialisation without training is expected to be clearly worse.'
+baseline: The same prompt in base tokens (paired per item); mean-initialised embeddings; permuted embeddings as
+  a sensitivity control.
+go_no_go: 'Fixed before running. GO: for MSA, North Levantine and Egyptian, distilled NLL ratio to raw <= 1.02 with
+  the upper bound of the 95% cluster-bootstrap interval <= 1.03. NO-GO: distilled ratio > 1.10 on any variety, or
+  distillation recovers less than half of the mean-init degradation. Anything else is INCONCLUSIVE. The permuted
+  control must be worse than distilled, otherwise the harness is not sensitive and the run is void.'
+seed: 20261129
+model:
+  name: qwen2.5-0.5b-instruct
+  source: Qwen/Qwen2.5-0.5B-Instruct
+  revision: 7ae557604adf67be50417f59c2c2f167def9a775
+  license: Apache-2.0
+  dtype: bfloat16
+merges_artifact: data/processed/vocab/ceiling_dev_v3/merge_ext__mix_ar__qwen2.5.json
+budget: 4096
+fit_manifest: data/manifests/fit-native-v2.json
+fit_parts:
+  msa: 1000000
+  levantine: 1000000
+  egyptian: 1000000
+  moroccan: 1000000
+eval_manifest: data/manifests/flores-core-v2.json
+split: dev
+eval_varieties:
+- msa
+- levantine_north
+- egyptian
+max_eval_items: 300
+train_steps: 1200
+batch_size: 16
+max_base_tokens: 96
+learning_rate: 0.001
+prefix_fraction: 0.6
+bootstrap:
+  n_resamples: 2000
+  confidence: 0.95
+output_dir: reports/vocabulary_adaptation/input_only_b4096_v1

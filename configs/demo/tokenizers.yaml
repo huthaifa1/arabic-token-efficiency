@@ -1,0 +1,37 @@
+# Small online demo: two real, ungated LLM-family tokenizers plus a byte baseline on the bundled
+# synthetic sample. Downloads only tokenizer files (a few MB) from the Hugging Face Hub; no account,
+# no model weights, no GPU. The sample is tiny and machine-generated: the output demonstrates the
+# pipeline and must not be read as a research result.
+experiment: demo-tokenizers
+kind: exploratory
+hypothesis: >
+  Harness demonstration only: the benchmark runs end to end and reports token ratios with
+  intervals for two tokenizer families.
+baseline: The parallel English sentence under the same tokenizer.
+seed: 20261129
+corpus_manifest: data/manifests/seed-v1.json
+split: dev
+reference_variety: eng
+latency_repeats: 3
+bootstrap:
+  n_resamples: 500
+  confidence: 0.95
+output_dir: reports/demo/tokenizers
+tokenizers:
+  - name: qwen2.5
+    family: Qwen
+    backend: hf_tokenizers
+    source: Qwen/Qwen2.5-0.5B-Instruct
+    revision: 7ae557604adf67be50417f59c2c2f167def9a775
+    license: Apache-2.0
+  - name: xlm-roberta
+    family: XLM-R
+    backend: hf_tokenizers
+    source: FacebookAI/xlm-roberta-base
+    revision: e73636d4f797dec63c3081bb6ed5c7b0bb3f2089
+    license: MIT
+  - name: utf8-bytes
+    family: builtin
+    backend: builtin
+    source: utf8-bytes
+    license: n/a

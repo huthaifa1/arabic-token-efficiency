@@ -1,0 +1,43 @@
+name: dialect-ext
+version: v2
+seed: 20261129
+near_duplicate_threshold: 0.8
+sources:
+- kind: parallel_hub
+  name: da-mmlu
+  repo_id: MBZUAI/Dialectal-Arabic-MMLU
+  revision: d7ca5ac8dc2bed489ac00bbfaa3656c3a0bd8c85
+  filename: data/test-00000-of-00001.parquet
+  license: CC-BY-4.0
+  text_column: question
+  variety_column: dialect
+  group_columns:
+  - domain
+  - qid
+  register: translated-exam-question
+  max_groups: 2000
+  heldout_fraction: 0.5
+  varieties:
+    ENG: eng
+    MSA: msa
+    SYR: levantine_syrian
+    EGY: egyptian
+    UAE: gulf_emirati
+    KSA: saudi
+    MAG: moroccan
+  sha256: e4d548f482f202cd50c1ac0daa5a0a7202fe1fa4c28ccf846cc8d71c552227e2
+- kind: conllu
+  name: ud-arabizi-narabizi
+  license: CC-BY-SA-4.0
+  variety: arabizi_algerian
+  script: Latn
+  register: web-forum-comments
+  files:
+    dev:
+      url: https://raw.githubusercontent.com/UniversalDependencies/UD_Maghrebi_Arabic_French-Arabizi/5735bd2d65e587570cdd64e8bfa7d8373e35d0e6/qaf_arabizi-ud-train.conllu
+      sha256: 465587d76fcbc3370d721aa98e6840505fe4b54ce925f259d6373529c42778ca
+    heldout:
+      url: https://raw.githubusercontent.com/UniversalDependencies/UD_Maghrebi_Arabic_French-Arabizi/5735bd2d65e587570cdd64e8bfa7d8373e35d0e6/qaf_arabizi-ud-test.conllu
+      sha256: 87e10a957d770e1bc30dc021bcda49fbe4e2a2d245463f595c147e7164923432
+containment_threshold: 0.6
+containment_min_chars: 60

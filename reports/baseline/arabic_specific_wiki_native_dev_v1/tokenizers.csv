@@ -1,0 +1,8 @@
+name,family,backend,source,revision,load_kwargs,arabic_specific,license,notes,vocab_size,algorithm
+qwen3,Qwen,hf_tokenizers,Qwen/Qwen3-0.6B,c1899de289a04d12100db370d81485cdf75e47ca,{},False,Apache-2.0,,151669,BPE
+qwen3.5,Qwen,hf_tokenizers,Qwen/Qwen3.5-0.8B,2fc06364715b967f1860aea9cf38778875588b17,{},False,Apache-2.0,,248070,BPE
+aratoken-qwen3-ext,AraToken,hf,mariklolik/AraToken,6feb597abc5cb579077e57faebde1cf45813c771,{'subfolder': 'extended/fw2hq-alif-preserve-150k'},True,Apache-2.0,Qwen3 tokenizer extended by the AraToken authors (alif-preserving variant).,282826,BPE
+jais-590m,Jais,hf_tokenizers,inception42/jais-family-590m,b3aee8237e54f9f714c08cde4f4382590b744984,{},True,Apache-2.0,,84992,BPE
+acegpt-v2,AceGPT,hf_tokenizers,FreedomIntelligence/AceGPT-v2-8B-Chat,562d0998c03c02d315e346f81650a43955711901,{},True,Apache-2.0 tag; possibly Llama 3 tokenizer,,128256,BPE
+aragpt2,AraGPT2,hf_tokenizers,aubmindlab/aragpt2-base,257d7289dac3605a6cd903ff71d67a52fc5d09aa,{},True,custom AUB licence,,64000,BPE
+allam-7b,ALLaM,hf,humain-ai/ALLaM-7B-Instruct-preview,a28dd1e67420cde72d3629c8633a974cf7d9c366,{},True,Apache-2.0,,64000,BPE
